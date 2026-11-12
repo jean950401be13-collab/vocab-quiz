@@ -17,7 +17,84 @@
         #quiz-screen .quiz-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0} #quiz-screen button{padding:10px 16px;border:1px solid #b9c9c0;border-radius:10px;background:#f5faf7;color:#17382f;font-weight:700} #quiz-screen .quiz-question{padding:16px 0;border-bottom:1px solid #dbe4df;break-inside:avoid} #quiz-screen .quiz-question strong{display:block;font-size:1.12rem;margin-bottom:8px} #quiz-screen .quiz-choice{display:block;text-align:left;width:100%;margin:6px 0;background:#fff!important} #quiz-score{font-weight:800;font-size:1.2rem;color:var(--primary)} #quiz-mistakes{padding-left:24px}
         .print-only{display:none}.mute-btn{position:fixed;right:12px;bottom:12px;z-index:50;min-height:48px;padding:0 16px;font-size:1.05rem;font-weight:700;border-radius:999px;border:2px solid #b9c9c0;background:#fff;box-shadow:0 4px 14px #0002}@media print{.mute-btn{display:none!important}}#quiz-screen #quiz-questions{display:none}.quiz-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}.quiz-styles label{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;border:2px solid #dce5e0;border-radius:12px;font-size:1.1rem;cursor:pointer}.quiz-styles label:has(input:checked){border-color:var(--primary);background:#edf7f2}.quiz-styles input{width:22px;height:22px}#quiz-start{font-size:1.3rem;min-height:60px;width:100%;margin:8px 0 4px}.quiz-sub{font-weight:700;margin:14px 0 4px}[hidden]{display:none!important}.letter-filter{margin:12px 0;padding:12px;border:2px solid #dce5e0;border-radius:14px;background:#fff}.lf-title{display:block;font-weight:700;margin-bottom:8px}.lf-count{color:#17603f;margin-left:6px}.lf-modes{display:flex;flex-wrap:wrap;gap:8px}.lf-modes label,.letter-pick label{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:1px solid #cfdcd5;border-radius:10px;font-size:1.05rem}.lf-range{margin:10px 0;font-size:1.1rem}.lf-range select{font-size:1.1rem;min-height:48px;min-width:72px;margin:0 6px}.letter-filter:not(:has(input[value=pick]:checked)) .letter-pick{display:none}.letter-filter:not(:has(input[value=range]:checked)) .lf-range{display:none}.letter-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.letter-pick label{justify-content:center;padding:0}.letter-pick input,.lf-modes input{width:22px;height:22px}.bank-status{margin:10px 0;font-weight:700;color:#17603f}#btn-restore-default{min-height:48px;font-size:1rem}.quiz-tools label{display:flex;align-items:center;gap:7px;padding:8px}.quiz-tools input{width:22px;height:22px}.border-danger{border-color:var(--danger)!important}button{transition:filter .15s,transform .15s}button:hover:not(:disabled){filter:brightness(.96)}.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.w-full{width:100%}.grid{display:grid}.grid-cols-1{grid-template-columns:1fr}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.gap-3{gap:12px}.gap-4{gap:16px}.text-center{text-align:center}.text-left{text-align:left}.font-bold,.font-extrabold{font-weight:700}.text-xl{font-size:1.2rem}.text-2xl{font-size:1.4rem}.text-3xl{font-size:1.8rem}.text-4xl{font-size:2.1rem}.text-5xl{font-size:2.5rem}.p-4{padding:16px}.p-6{padding:24px}.p-8{padding:32px}.py-4{padding-top:16px;padding-bottom:16px}.px-6{padding-left:24px;padding-right:24px}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mt-4{margin-top:16px}.rounded-xl{border-radius:14px}.border-2{border:2px solid #dce5e0}.bg-white{background:#fff}.shadow-sm{box-shadow:0 2px 8px #162b2010}.text-gray-500{color:#5c6870}.text-gray-700{color:#34423b}.text-gray-800{color:#172033}.min-h-screen{min-height:100vh}.flex-grow{flex-grow:1}.resize-none{resize:vertical}.max-w-2xl{max-width:672px}.max-w-md{max-width:448px}.mx-auto{margin-left:auto;margin-right:auto}.block{display:block}.peer:checked+.peer-checked\:bg-primary\/5{background:#edf7f2}
         @media(max-width:640px){.md\:grid-cols-2{grid-template-columns:1fr}.md\:w-1\/2{width:100%}main{margin:14px auto;padding:0 12px 24px}header{padding:10px 12px}h1{font-size:1.2rem}#setup-screen .grid{grid-template-columns:1fr}.glass-panel{border-radius:16px}#game-container{min-height:240px}}
+        /* Focused, mobile-first study interface */
+        :root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#192b3a;background:#f4f7fb;--primary:#315b74;--secondary:#357d70;--accent:#bd7c34;--danger:#c34e4b}
+        body{background:radial-gradient(ellipse at 50% -15%,#e2eef1 0,transparent 48%),#f4f7fb;color:#192b3a}
+        header{background:rgba(255,255,255,.92);color:#1d3546;border-bottom:1px solid #dde7ed;box-shadow:0 2px 14px #263c4a0a;backdrop-filter:blur(12px)}
+        header.bg-primary{background:rgba(255,255,255,.94);color:#1d3546}
+        header h1{letter-spacing:.01em;font-size:1.18rem!important}
+        main{max-width:820px;justify-content:flex-start;margin:clamp(18px,4vw,42px) auto;padding:0 18px 40px;gap:20px}
+        .glass-panel{border:1px solid #e0e8ed;border-radius:24px;box-shadow:0 16px 44px #2846570c;background:#fff}
+        .glass-panel h2{color:#213b4c;border-color:#e8eef1}
+        #setup-screen{padding:clamp(20px,4.5vw,40px)!important}
+        #setup-screen>h2{font-size:1.55rem!important}
+        #setup-screen>div>div:not(.grid){background:#f8f5ec;color:#705b36;border:1px solid #eee5d0}
+        #setup-screen label.cursor-pointer{border-color:#e2e9ed;border-radius:16px;min-height:94px}
+        #setup-screen label.cursor-pointer:has(input:checked){border-color:#548477;background:#f0f7f4}
+        textarea,select,input[type=text]{border-color:#d7e1e7;border-radius:14px}
+        .quiz-launch,#quiz-screen button{border:1px solid #dbe5e9;background:#f6f9fa;color:#244456;border-radius:12px;min-height:48px}
+        #btn-start,#quiz-start{background:#315b74;color:#fff;border-radius:15px;box-shadow:0 5px 0 #244658;font-weight:800}
+        #game-screen{position:relative;padding:clamp(18px,4vw,34px)!important;min-height:590px}
+        #game-header{padding:0 0 8px;border-bottom:1px solid #edf1f3}
+        #game-header>div:first-child{padding-right:4px}
+        #progress-text{color:#637887;font-size:.95rem}
+        #game-header .bg-yellow-100{background:#f7f1e5;color:#90672f}
+        #game-header .w-full.bg-gray-200{background:#e9eff2}
+        #progress-bar{background:linear-gradient(90deg,#548477,#78a99c)}
+        #game-container{min-height:370px;gap:18px;padding-top:18px}
+        #game-container>div.text-4xl,#game-container>div.text-3xl{border:1px solid #e5ecef!important;border-radius:22px!important;box-shadow:0 8px 28px #2946560b!important;color:#233d4c!important;padding:clamp(28px,7vh,56px) 20px!important;background:linear-gradient(145deg,#fff,#fbfcfd)!important}
+        #game-container .grid button{min-height:70px;border:1.5px solid #dce6eb;border-radius:16px;color:#29485a;background:#fff;box-shadow:0 3px 8px #20384608;font-size:1.18rem}
+        #game-container .grid button:hover{border-color:#7fa699;background:#f4f9f7}
+        #game-container input[type=text]{min-height:60px}
+        #game-container button.bg-primary,#game-container button.bg-secondary{min-height:58px;background:#315b74;color:#fff;border:0}
+        #game-header{position:relative;padding-right:76px}
+        #question-timer{position:absolute;right:0;top:40px;display:flex;align-items:center;gap:7px;color:#315b74;font-weight:800;font-variant-numeric:tabular-nums}
+        #question-timer svg{width:40px;height:40px;transform:rotate(-90deg)}
+        #question-timer .timer-track,#question-timer .timer-value{fill:none;stroke-width:4}
+        #question-timer .timer-track{stroke:#e6edf0} #question-timer .timer-value{stroke:#548477;stroke-linecap:round;transition:stroke-dashoffset .2s linear,stroke .2s}
+        #question-timer .timer-number{position:absolute;left:5px;width:30px;text-align:center;font-size:.86rem}
+        #question-timer.is-warning{color:#bf5148} #question-timer.is-warning .timer-value{stroke:#d45a50}
+        #question-timer[hidden]{display:none!important}
+        #feedback-area{min-height:52px!important;height:auto!important}
+        #btn-next{min-height:56px;border-radius:14px;background:#315b74}
+        #timeout-review{margin-top:10px;padding:15px;border-radius:15px;background:#fff7ed;border:1px solid #f0d7bc;text-align:left}
+        #timeout-review h3{margin:0 0 8px;color:#945d2c}#timeout-review ul{margin:0;padding-left:22px}
+        #result-screen{padding:clamp(22px,5vw,48px)!important}
+        #result-screen .bg-gray-50{background:#f7f9fa;border-color:#e7eef1}
+        #mistakes-section{background:#fff8f6;border-color:#f1e2dd}
+        .match-status{border-color:#e4ebef;box-shadow:none}.match-status .ms-title{color:#3b5666}.match-board .match-card{border-color:#e0e8ec;box-shadow:0 2px 8px #263c4a08}
+        .mute-btn{border-color:#dfe8ed;color:#355365;background:#fff;box-shadow:0 4px 16px #1d35461a}
+        @media(max-width:640px){main{margin:16px auto;padding:0 12px 28px;gap:14px}.glass-panel{border-radius:20px}#game-screen{min-height:calc(100svh - 118px);padding:18px!important}#game-container{min-height:300px;gap:13px}#game-container .grid button{min-height:64px;font-size:1.05rem;padding:12px 14px}#game-header{padding-right:72px}#game-header .bg-yellow-100{padding:4px 10px;font-size:.9rem}#question-timer svg{width:36px;height:36px}#question-timer .timer-number{left:3px;font-size:.78rem}.mute-btn{right:10px;bottom:10px;min-height:46px;font-size:.92rem;padding:0 12px}#setup-screen .grid{grid-template-columns:1fr}.match-board .match-card{min-height:80px}}
         @media print{body.print-exam #quiz-screen #quiz-questions,body.print-key #quiz-screen #quiz-questions{display:block!important}body.print-exam .quiz-styles,body.print-key .quiz-styles,body.print-exam #quiz-start,body.print-key #quiz-start,body.print-exam .quiz-sub,body.print-key .quiz-sub{display:none!important}body{background:white!important;color:#111;font-size:12pt}body.print-exam #setup-screen,body.print-exam #game-screen,body.print-exam #result-screen,body.print-exam header,body.print-exam #quiz-tools,body.print-exam #quiz-score,body.print-exam #quiz-mistakes,body.print-key #setup-screen,body.print-key #game-screen,body.print-key #result-screen,body.print-key header,body.print-key #quiz-tools{display:none!important}body.print-exam #quiz-screen,body.print-key #quiz-screen{display:block!important;box-shadow:none;border:0;padding:0}body.print-exam .print-only,body.print-key .print-only{display:block}body.print-exam .answer-key{display:none!important}body.print-exam .answer-line{display:block;margin-top:28px;border-bottom:1px solid #555;height:16px}body.print-exam #quiz-screen[data-type="choice"] .answer-line{display:none!important}body.print-exam #quiz-screen[data-type="choice"] .quiz-choice{display:block!important;border:0!important;padding:0;margin:0;background:none!important}body.print-exam #quiz-screen[data-type="choice"] .quiz-choice input{display:none!important}body.print-key .answer-line,body.print-key .quiz-choice{display:none!important}body.print-key .answer-key{display:block!important}#quiz-screen .quiz-question{padding:12px 0;break-inside:avoid}}
+        /* Polished responsive quiz layout */
+        main{padding-bottom:40px}
+        .header-actions{display:flex;align-items:center;gap:10px;flex:none}
+        #btn-mute{position:static;z-index:auto;margin:0;flex:0 0 auto;min-height:42px;font-size:.94rem;padding:0 14px}
+        #game-screen{position:relative}
+        #game-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:52px auto;align-items:center;column-gap:14px;row-gap:12px;padding:0 0 14px;margin-bottom:18px;border-bottom:1px solid #edf1f3}
+        #game-header>div:first-child{display:contents}
+        #progress-text{grid-column:1;grid-row:1;min-width:0}
+        #game-header>div:first-child>div{grid-column:3;grid-row:1;white-space:nowrap}
+        #game-header>.w-full{grid-column:1/-1;grid-row:2;margin:0}
+        #question-timer{position:relative;top:auto;right:auto;grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;width:52px;height:52px;color:#315b74;font-weight:800;font-variant-numeric:tabular-nums;flex:none}
+        #question-timer svg{position:absolute;inset:0;width:52px;height:52px;transform:rotate(-90deg)}
+        #question-timer .timer-track,#question-timer .timer-value{fill:none;stroke-width:3.5}
+        #question-timer .timer-track{stroke:#e6edf0}#question-timer .timer-value{stroke:#548477;stroke-linecap:round;transition:stroke-dashoffset .2s linear,stroke .2s}
+        #question-timer .timer-label{display:flex;align-items:baseline;gap:1px;z-index:1;line-height:1}
+        #question-timer .timer-number{position:static;width:auto;text-align:center;font-size:1rem}
+        #question-timer .timer-unit{font-size:.68rem}
+        #question-timer.is-warning{color:#bf5148}#question-timer.is-warning .timer-value{stroke:#d45a50}
+        #game-container{padding:10px 0 4px}
+        #game-container .grid button,#game-container button:not(.match-card){transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background-color .16s ease;box-shadow:0 3px 10px #20384608}
+        #game-container .grid button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 18px #20384616}
+        #game-container .grid button:active:not(:disabled){transform:translateY(1px) scale(.99);box-shadow:0 1px 4px #20384612}
+        #game-container .grid button.correct,#game-container .grid button.bg-secondary{border-color:#79ad91;background:#eef8f1;color:#286246}
+        #game-container .grid button.wrong{border-color:#dc8c85;background:#fff3f1;color:#973e39}
+        .glass-panel{box-shadow:0 18px 46px #28465711,0 3px 10px #28465706}
+        #feedback-area{border-radius:14px;padding:4px 12px;transition:background-color .18s,color .18s,opacity .18s}
+        #feedback-area:not(.opacity-0){background:#f1f7f4;color:#315b5b}
+        #feedback-area.timeout-feedback{background:#fff5ed;color:#945d2c}
+        @media(max-width:640px){main{padding:0 12px 28px;gap:14px}#btn-mute{min-height:40px;font-size:.82rem;padding:0 10px}.header-actions{gap:6px}#game-screen{min-height:calc(100svh - 118px);padding:18px!important}#game-header{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:46px auto;column-gap:8px;padding-bottom:12px;margin-bottom:12px}#progress-text{font-size:.88rem}#game-header>div:first-child>div{padding:4px 9px;font-size:.84rem}#game-header>div:first-child>div #score-display{font-size:1rem}#question-timer{width:46px;height:46px}#question-timer svg{width:46px;height:46px}#question-timer .timer-number{font-size:.92rem}#question-timer .timer-unit{font-size:.62rem}#game-container{min-height:300px;gap:13px}}
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-10px); }
@@ -90,14 +167,13 @@
     </style>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col antialiased">
-<button id="btn-mute" type="button" class="mute-btn" aria-pressed="false">🔊 音效開</button>
-
-    <header class="w-full bg-primary text-white p-4 shadow-md sticky top-0 z-50">
+<header class="w-full bg-primary text-white p-4 shadow-md sticky top-0 z-50">
         <div class="max-w-4xl mx-auto flex justify-between items-center">
             <h1 class="text-2xl font-extrabold tracking-wider">英文單字大師</h1>
-            <button id="nav-back-btn" class="hidden text-sm bg-white text-primary px-4 py-2 rounded-full font-bold hover:bg-gray-100 transition shadow">
-                 回設定
-            </button>
+            <div class="header-actions">
+                <button id="nav-back-btn" class="hidden text-sm bg-white text-primary px-4 py-2 rounded-full font-bold hover:bg-gray-100 transition shadow">回設定</button>
+                <button id="btn-mute" type="button" class="mute-btn" aria-pressed="false">🔊 音效開</button>
+            </div>
         </div>
     </header>
 
@@ -253,6 +329,10 @@
                 <div class="w-full bg-gray-200 rounded-full h-3 mb-4 shadow-inner overflow-hidden">
                     <div id="progress-bar" class="bg-secondary h-3 rounded-full transition-all duration-300 ease-out" style="width: 0%"></div>
                 </div>
+                <div id="question-timer" hidden aria-live="off" aria-label="剩餘時間">
+                    <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="timer-track" cx="20" cy="20" r="16"></circle><circle class="timer-value" cx="20" cy="20" r="16"></circle></svg>
+                    <span class="timer-label"><span class="timer-number" id="timer-number">30</span><span class="timer-unit">秒</span></span>
+                </div>
             </div>
 
             <!-- Dynamic Game Container -->
@@ -309,6 +389,7 @@
                     <!-- 錯題列表將由 JS 動態產生 -->
                 </ul>
             </div>
+            <div id="timeout-review" class="hidden"><h3>逾時未答</h3><ul id="timeout-list"></ul></div>
 
             <div class="flex flex-col md:flex-row gap-4 justify-center">
                 <button id="btn-retry" class="bg-secondary hover:bg-emerald-600 text-white font-bold text-xl py-3 px-8 rounded-xl shadow-lg transition flex items-center justify-center">
@@ -509,6 +590,57 @@
 
         // ===== 一次一題的測驗 =====
         let quizRun = false, quizModes = [], quizStyle = 'choice';
+        const QUESTION_SECONDS = 30;
+        let questionTimerInterval = null, questionTimerDeadline = 0, timedOutWords = [], questionLocked = false;
+        const timerDisplay = document.getElementById('question-timer');
+        const timerNumber = document.getElementById('timer-number');
+        const timerRing = timerDisplay.querySelector('.timer-value');
+        const timerRingLength = 2 * Math.PI * 16;
+        timerRing.style.strokeDasharray = `${timerRingLength} ${timerRingLength}`;
+        function stopQuestionTimer() {
+            if (questionTimerInterval !== null) { clearInterval(questionTimerInterval); questionTimerInterval = null; }
+            timerDisplay.hidden = true;
+            timerDisplay.classList.remove('is-warning');
+        }
+        function startQuestionTimer() {
+            stopQuestionTimer();
+            if (!gameScreen.classList.contains('hidden') && currentGameMode !== 'match') {
+                questionLocked = false;
+                timerDisplay.hidden = false;
+                questionTimerDeadline = Date.now() + QUESTION_SECONDS * 1000;
+                const tick = () => {
+                    const remaining = Math.max(0, (questionTimerDeadline - Date.now()) / 1000);
+                    const shown = Math.ceil(remaining);
+                    timerNumber.textContent = shown;
+                    timerRing.style.strokeDashoffset = `${timerRingLength * (1 - remaining / QUESTION_SECONDS)}`;
+                    timerDisplay.classList.toggle('is-warning', shown <= 5);
+                    if (remaining <= 0) onQuestionTimeout();
+                };
+                tick();
+                questionTimerInterval = setInterval(tick, 200);
+            }
+        }
+        function onQuestionTimeout() {
+            if (questionLocked || gameScreen.classList.contains('hidden')) return;
+            questionLocked = true;
+            stopQuestionTimer();
+            const vocab = vocabList[currentQuestionIndex];
+            if (!vocab) return;
+            if (quizRun) recordQuizWord(vocab, false);
+            else {
+                wrongCount++;
+                if (!mistakes.some(m => m.en === vocab.en && m.tw === vocab.tw)) mistakes.push(vocab);
+                updateScoreDisplay();
+            }
+            timedOutWords.push(vocab);
+            showFeedback(false, `逾時未答｜${enp(vocab)}（${vocab.tw}）`);
+            feedbackArea.classList.add('timeout-feedback');
+            setTimeout(() => {
+                if (gameScreen.classList.contains('hidden')) return;
+                if (currentQuestionIndex + 1 >= vocabList.length) endGame();
+                else nextQuestion(true);
+            }, 700);
+        }
         const QUIZ_MODES = ['choice','match','spell','blank','listen'];
         const MODE_NAMES = { choice:'單字選擇題', match:'中英配對', spell:'拼字挑戰', blank:'填空題', listen:'聽力測驗' };
         function planQuizModes(style, n) {
@@ -526,11 +658,12 @@
             return modes;
         }
         function startQuizRun() {
+            stopQuestionTimer();
             if (!quizItems.length) { openQuiz(); if (!quizItems.length) return; }
             quizStyle = (document.querySelector('input[name=quiz-style]:checked') || {}).value || 'choice';
             quizModes = planQuizModes(quizStyle, quizItems.length);
             quizRun = true;
-            currentQuestionIndex = 0; score = 0; correctCount = 0; wrongCount = 0; mistakes = [];
+            currentQuestionIndex = 0; score = 0; correctCount = 0; wrongCount = 0; mistakes = []; timedOutWords = [];
             updateScoreDisplay();
             vocabList = quizItems.map(v => ({ ...v }));
             quizScreen.classList.add('hidden'); setupScreen.classList.add('hidden'); resultScreen.classList.add('hidden');
@@ -607,6 +740,7 @@
         function printQuiz(mode){document.body.classList.remove('print-exam','print-key');document.body.classList.add(mode);window.print()}
 
         function startGame(mode) {
+            stopQuestionTimer();
             // Reset Stats
             currentQuestionIndex = 0;
             score = 0;
@@ -615,6 +749,7 @@
             matchedPairs = 0;
             matchingAttempts = 0;
             mistakes = []; // 重置錯題
+            timedOutWords = [];
             updateScoreDisplay();
             
             // 從總清單複製一份出來洗牌
@@ -644,6 +779,7 @@
         }
 
         function renderCurrentQuestion() {
+            stopQuestionTimer();
             clearFeedback();
             btnNext.classList.add('hidden');
             gameContainer.innerHTML = ''; // Clear container
@@ -665,9 +801,13 @@
                 case 'blank': renderBlankMode(); break;
                 case 'listen': renderListeningMode(); break; // 進入聽力模式
             }
+            startQuestionTimer();
         }
 
-        function nextQuestion() {
+        function nextQuestion(fromTimeout = false) {
+            if (questionLocked && !fromTimeout) return;
+            questionLocked = false;
+            stopQuestionTimer();
             currentQuestionIndex++;
             if (currentQuestionIndex >= vocabList.length) {
                 endGame();
@@ -1116,6 +1256,9 @@
         }
 
         function handleCorrect() {
+            if (questionLocked) return;
+            questionLocked = true;
+            stopQuestionTimer();
             playCorrectSound();
             score += 10;
             correctCount++;
@@ -1125,6 +1268,9 @@
         }
 
         function handleWrong(correctAnswer) {
+            if (questionLocked) return;
+            questionLocked = true;
+            stopQuestionTimer();
             playWrongSound();
             wrongCount++;
             
@@ -1170,6 +1316,7 @@
         }
 
         function endGame() {
+            stopQuestionTimer();
             gameScreen.classList.add('hidden');
             navBackBtn.classList.add('hidden');
             resultScreen.classList.remove('hidden');
@@ -1222,6 +1369,18 @@
             } else {
                 mistakesSection.classList.add('hidden');
             }
+
+            const timeoutReview = document.getElementById('timeout-review');
+            const timeoutList = document.getElementById('timeout-list');
+            timeoutList.innerHTML = '';
+            if (timedOutWords.length) {
+                timeoutReview.classList.remove('hidden');
+                timedOutWords.forEach(v => {
+                    const li = document.createElement('li');
+                    li.textContent = `${enp(v)} — ${v.tw}`;
+                    timeoutList.appendChild(li);
+                });
+            } else timeoutReview.classList.add('hidden');
 
             // Update Progress bar to 100% just in case
             progressBar.style.width = '100%';
