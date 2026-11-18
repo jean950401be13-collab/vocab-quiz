@@ -16,6 +16,7 @@
         #result-screen{text-align:center} #result-screen button{padding:12px 20px;border:0;border-radius:12px;font-weight:700} #mistakes-list{padding:0;list-style:none} #mistakes-list li{margin:8px 0}
         #quiz-screen .quiz-tools{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0} #quiz-screen button{padding:10px 16px;border:1px solid #b9c9c0;border-radius:10px;background:#f5faf7;color:#17382f;font-weight:700} #quiz-screen .quiz-question{padding:16px 0;border-bottom:1px solid #dbe4df;break-inside:avoid} #quiz-screen .quiz-question strong{display:block;font-size:1.12rem;margin-bottom:8px} #quiz-screen .quiz-choice{display:block;text-align:left;width:100%;margin:6px 0;background:#fff!important} #quiz-score{font-weight:800;font-size:1.2rem;color:var(--primary)} #quiz-mistakes{padding-left:24px}
         .print-only{display:none}.mute-btn{position:fixed;right:12px;bottom:12px;z-index:50;min-height:48px;padding:0 16px;font-size:1.05rem;font-weight:700;border-radius:999px;border:2px solid #b9c9c0;background:#fff;box-shadow:0 4px 14px #0002}@media print{.mute-btn{display:none!important}}#quiz-screen #quiz-questions{display:none}.quiz-styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:12px 0}.quiz-styles label{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 12px;border:2px solid #dce5e0;border-radius:12px;font-size:1.1rem;cursor:pointer}.quiz-styles label:has(input:checked){border-color:var(--primary);background:#edf7f2}.quiz-styles input{width:22px;height:22px}#quiz-start{font-size:1.3rem;min-height:60px;width:100%;margin:8px 0 4px}.quiz-sub{font-weight:700;margin:14px 0 4px}[hidden]{display:none!important}.letter-filter{margin:12px 0;padding:12px;border:2px solid #dce5e0;border-radius:14px;background:#fff}.lf-title{display:block;font-weight:700;margin-bottom:8px}.lf-count{color:#17603f;margin-left:6px}.lf-modes{display:flex;flex-wrap:wrap;gap:8px}.lf-modes label,.letter-pick label{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:1px solid #cfdcd5;border-radius:10px;font-size:1.05rem}.lf-range{margin:10px 0;font-size:1.1rem}.lf-range select{font-size:1.1rem;min-height:48px;min-width:72px;margin:0 6px}.letter-filter:not(:has(input[value=pick]:checked)) .letter-pick{display:none}.letter-filter:not(:has(input[value=range]:checked)) .lf-range{display:none}.letter-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}.letter-pick label{justify-content:center;padding:0}.letter-pick input,.lf-modes input{width:22px;height:22px}.bank-status{margin:10px 0;font-weight:700;color:#17603f}#btn-restore-default{min-height:48px;font-size:1rem}.quiz-tools label{display:flex;align-items:center;gap:7px;padding:8px}.quiz-tools input{width:22px;height:22px}.border-danger{border-color:var(--danger)!important}button{transition:filter .15s,transform .15s}button:hover:not(:disabled){filter:brightness(.96)}.flex{display:flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.w-full{width:100%}.grid{display:grid}.grid-cols-1{grid-template-columns:1fr}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.gap-3{gap:12px}.gap-4{gap:16px}.text-center{text-align:center}.text-left{text-align:left}.font-bold,.font-extrabold{font-weight:700}.text-xl{font-size:1.2rem}.text-2xl{font-size:1.4rem}.text-3xl{font-size:1.8rem}.text-4xl{font-size:2.1rem}.text-5xl{font-size:2.5rem}.p-4{padding:16px}.p-6{padding:24px}.p-8{padding:32px}.py-4{padding-top:16px;padding-bottom:16px}.px-6{padding-left:24px;padding-right:24px}.mb-2{margin-bottom:8px}.mb-4{margin-bottom:16px}.mb-6{margin-bottom:24px}.mt-4{margin-top:16px}.rounded-xl{border-radius:14px}.border-2{border:2px solid #dce5e0}.bg-white{background:#fff}.shadow-sm{box-shadow:0 2px 8px #162b2010}.text-gray-500{color:#5c6870}.text-gray-700{color:#34423b}.text-gray-800{color:#172033}.min-h-screen{min-height:100vh}.flex-grow{flex-grow:1}.resize-none{resize:vertical}.max-w-2xl{max-width:672px}.max-w-md{max-width:448px}.mx-auto{margin-left:auto;margin-right:auto}.block{display:block}.peer:checked+.peer-checked\:bg-primary\/5{background:#edf7f2}
+        .import-report{margin:12px 0;padding:14px;border:1px solid #d7e2dc;border-radius:14px;background:#f8fbf9}.import-report table{width:100%;border-collapse:collapse;margin-top:8px}.import-report th,.import-report td{text-align:left;padding:7px;border-bottom:1px solid #e0e9e4;overflow-wrap:anywhere}.import-report ul{margin:6px 0;padding-left:24px}.import-report .unrecognized{color:#8b342c}@media(max-width:520px){.import-report{padding:10px;font-size:.9rem}.import-report th,.import-report td{padding:6px 4px}.import-report table{font-size:.85rem}}
         @media(max-width:640px){.md\:grid-cols-2{grid-template-columns:1fr}.md\:w-1\/2{width:100%}main{margin:14px auto;padding:0 12px 24px}header{padding:10px 12px}h1{font-size:1.2rem}#setup-screen .grid{grid-template-columns:1fr}.glass-panel{border-radius:16px}#game-container{min-height:240px}}
         /* Focused, mobile-first study interface */
         :root{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#192b3a;background:#f4f7fb;--primary:#315b74;--secondary:#357d70;--accent:#bd7c34;--danger:#c34e4b}
@@ -191,6 +192,7 @@
                     banana = 香蕉
                 </div>
                 <textarea id="word-input" rows="8" class="w-full p-4 border-2 border-gray-300 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 text-lg font-mono transition resize-none shadow-inner" placeholder="留空＝使用內建預設單字庫。可貼上自己的單字（每行一個）：&#10;apple = 蘋果&#10;abandon v. 放棄&#10;banana = 香蕉&#10;orange = 柳橙&#10;grape = 葡萄"></textarea>
+                <section id="import-report" class="import-report" aria-live="polite" hidden><strong id="import-count"></strong><div id="import-preview"></div><div id="import-unrecognized"></div></section>
                 <div id="letter-filter" class="letter-filter"><label class="lf-title">抽題字母範圍 <span id="letter-count" class="lf-count"></span></label>
                 <div class="lf-modes"><label><input type="radio" name="letter-mode" value="all" checked> 全部</label><label><input type="radio" name="letter-mode" value="range"> 從…到…</label><label><input type="radio" name="letter-mode" value="pick"> 自選字母</label></div>
                 <div class="lf-range">從 <select id="letter-from"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="O">O</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option><option value="Z">Z</option></select> 到 <select id="letter-to"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option><option value="K">K</option><option value="L">L</option><option value="M">M</option><option value="N">N</option><option value="O">O</option><option value="P">P</option><option value="Q">Q</option><option value="R">R</option><option value="S">S</option><option value="T">T</option><option value="U">U</option><option value="V">V</option><option value="W">W</option><option value="X">X</option><option value="Y">Y</option><option value="Z" selected>Z</option></select></div>
@@ -494,7 +496,7 @@
             if (quizRun) { startQuizRun(); return; }
             startGame(currentGameMode);
         });
-        btnNext.addEventListener('click', nextQuestion);
+        btnNext.addEventListener('click', () => { if (Date.now() - nextShownAt < 800) return; nextQuestion(true); });
 
         function initGame() {
             initAudio();
@@ -531,43 +533,60 @@
             const lc = document.getElementById('letter-count'); if (lc) lc.textContent = `可抽 ${masterVocabList.length} 個`;
         }
         window.addEventListener('DOMContentLoaded', () => parseVocab(true));
-        function parseVocab(allowFew = false) {
-            const rawText = wordInput.value;
-            const lines = rawText.split('\n');
-            masterVocabList = []; // 存入總清單
-
-            const badLines = [];
-            const NEWFMT = /^\s*(.+?)\s+((?:[a-z]+\.\s*(?:\/|&|,)?\s*)+)\s*(\S.*?)\s*$/;
-            lines.forEach(line => {
-                if (line.includes('=')) {
-                    const idx = line.indexOf('=');
-                    let en = line.slice(0, idx).trim(), tw = line.slice(idx + 1).trim(), pos = '';
-                    const pm = en.match(/^(.+?)\s+((?:[a-z]+\.\s*\/?\s*)+)$/);
-                    if (pm) { en = pm[1].trim(); pos = pm[2].replace(/\s+/g, ''); }
-                    if (en && tw) masterVocabList.push({ en, pos, tw });
-                } else if (line.trim()) {
-                    const m = line.match(NEWFMT);
-                    if (m) masterVocabList.push({ en: m[1].replace(/\s+/g, ' '), pos: m[2].replace(/\s+/g, ''), tw: m[3].trim() });
-                    else badLines.push(line.trim());
+        function parseVocabText(rawText) {
+            const words=[], badLines=[], seen=new Set();
+            const headers=/^(?:word|meaning|english|chinese|word\s*(?:\/\s*|\s+|,\s*)meaning|english\s*(?:\/\s*|\s+|,\s*)chinese|中文|英文|單字|單字\s*\/\s*中文|中文\s*\/\s*英文|英文\s*\/\s*中文|中文\s+英文|英文\s+中文)$/i;
+            const posRE=/^(?:n|v|adj|adv|prep|conj|pron|vt|vi|aux|art)\.$/i;
+            const cjk=s=>/[\u3400-\u9fff\uf900-\ufaff]/.test(s);
+            for(const [index,original] of rawText.split(/\r?\n/).entries()) {
+                let line=original.trim(); if(!line) continue;
+                line=line.replace(/^(?:(?:\d+[.)、:]|\(\d+\)|[①-⑳])\s*|[•●▪◦*-]+\s*)+/,'').trim();
+                if(!line||headers.test(line)) continue;
+                let left='',right='',csvAt=-1,quoted=false;
+                for(let i=0;i<line.length;i++){if(line[i]==='"'){if(quoted&&line[i+1]==='"'){i++;continue;}quoted=!quoted;}else if(line[i]===','&&!quoted){csvAt=i;break;}}
+                if(csvAt>=0){const decode=s=>{s=s.trim();if(s.startsWith('"')&&s.endsWith('"'))s=s.slice(1,-1);return s.replace(/""/g,'"');};left=decode(line.slice(0,csvAt));right=decode(line.slice(csvAt+1));}
+                else {
+                    const sep=line.match(/\t|\s*(?:=|:|：|｜|\||–|—)\s*|\s+-\s+|(?<=[A-Za-z])-(?=[\u3400-\u9fff])|(?<=[\u3400-\u9fff])-(?=[A-Za-z])|\s{2,}/);
+                    if(sep){left=line.slice(0,sep.index).trim();right=line.slice(sep.index+sep[0].length).trim();}
+                    else {const comma=line.match(/,\s*/);if(comma){left=line.slice(0,comma.index).trim();right=line.slice(comma.index+comma[0].length).trim();}}
+                    if(!left||!right){
+                        let compact=line.match(/^(.+?)\s+((?:\(?\[?(?:n|v|adj|adv|prep|conj|pron|vt|vi|aux|art)\.?\]?\)?\s*)?[\u3400-\u9fff].*)$/i);
+                        if(compact){left=compact[1].trim();right=compact[2].trim();}
+                        else {compact=line.match(/^([\u3400-\u9fff].*?)\s+((?:\(?\[?(?:n|v|adj|adv|prep|conj|pron|vt|vi|aux|art)\.?\]?\)?\s*)?[A-Za-z].*)$/i);if(compact){left=compact[1].trim();right=compact[2].trim();}}
+                    }
                 }
-            });
-            if (!rawText.trim()) masterVocabList = DEFAULT_VOCAB.map(v => ({ ...v }));
-            totalBeforeFilter = masterVocabList.length;
-            const allowed = getAllowedLetters();
-            if (allowed) masterVocabList = masterVocabList.filter(v => allowed.has((v.en.match(/[A-Za-z]/) || [''])[0].toUpperCase()));
-            updateBankStatus();
-            const bs=document.getElementById('bank-status'); if (bs && badLines.length) bs.textContent += `（有 ${badLines.length} 行看不懂已略過：${badLines.slice(0,5).join('、')}${badLines.length>5?'…':''}）`;
-
-            if (masterVocabList.length < (allowFew ? 1 : 4)) {
-                errorMsg.classList.remove('hidden');
-                wordInput.classList.add('border-danger');
-                return false;
+                if(!left||!right){badLines.push({line:index+1,text:original});continue;}
+                let pos='';
+                const stripPos=s=>{const re=/(?:^|\s)(\(?\[?(?:n|v|adj|adv|prep|conj|pron|vt|vi|aux|art)\.?\]?\)?)\s*$/i,hit=s.match(re);if(!hit)return s;let t=hit[1].replace(/[()[\]]/g,'');if(!t.endsWith('.'))t+='.';if(!posRE.test(t))return s;pos=t.toLowerCase();return s.slice(0,hit.index).trim();};
+                left=stripPos(left);right=stripPos(right);
+                const lead=right.match(/^(\(?\[?(?:n|v|adj|adv|prep|conj|pron|vt|vi|aux|art)\.?\]?\)?)\s+/i);
+                if(lead){let t=lead[1].replace(/[()[\]]/g,'');if(!t.endsWith('.'))t+='.';if(posRE.test(t)){pos=pos||t.toLowerCase();right=right.slice(lead[0].length).trim();}}
+                let en,tw;if(cjk(left)&&!cjk(right)){en=right;tw=left;}else if(!cjk(left)&&cjk(right)){en=left;tw=right;}else{badLines.push({line:index+1,text:original});continue;}
+                en=en.replace(/\s+/g,' ').trim();tw=tw.trim();
+                if(!/^[A-Za-z][A-Za-z'’ -]*$/.test(en)||!tw){badLines.push({line:index+1,text:original});continue;}
+                const key=en.toLowerCase();if(seen.has(key))continue;seen.add(key);words.push({en,pos,tw});
             }
-
-            errorMsg.classList.add('hidden');
-            wordInput.classList.remove('border-danger');
-
-            return true;
+            return {words,badLines};
+        }
+        function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+        function parseVocab(allowFew = false) {
+            const rawText=wordInput.value, parsed=parseVocabText(rawText);
+            masterVocabList=parsed.words;
+            if(!rawText.trim()) masterVocabList=DEFAULT_VOCAB.map(v=>({...v}));
+            totalBeforeFilter=masterVocabList.length;
+            const allowed=getAllowedLetters();
+            if(allowed) masterVocabList=masterVocabList.filter(v=>allowed.has((v.en.match(/[A-Za-z]/)||[''])[0].toUpperCase()));
+            updateBankStatus();
+            const report=document.getElementById('import-report');
+            if(rawText.trim()){
+                report.hidden=false;
+                document.getElementById('import-count').textContent=`成功匯入 ${parsed.words.length} 個`;
+                const preview=parsed.words.slice(0,8);
+                document.getElementById('import-preview').innerHTML=preview.length?`<strong>預覽（前 ${preview.length} 筆）</strong><table><thead><tr><th>英文</th><th>詞性</th><th>中文</th></tr></thead><tbody>${preview.map(v=>`<tr><td>${escapeHtml(v.en)}</td><td>${escapeHtml(v.pos)}</td><td>${escapeHtml(v.tw)}</td></tr>`).join('')}</tbody></table>`:'<p>尚無可預覽項目</p>';
+                document.getElementById('import-unrecognized').innerHTML=parsed.badLines.length?`<div class="unrecognized"><strong>這幾行沒辨識到（${parsed.badLines.length}）</strong><ul>${parsed.badLines.map(x=>`<li>第 ${x.line} 行：${escapeHtml(x.text)}</li>`).join('')}</ul></div>`:'<p>未辨識行：0</p>';
+            }else report.hidden=true;
+            if(masterVocabList.length<(allowFew?1:4)){errorMsg.classList.remove('hidden');wordInput.classList.add('border-danger');return false;}
+            errorMsg.classList.add('hidden');wordInput.classList.remove('border-danger');return true;
         }
 
         function showSetupScreen() {
@@ -635,11 +654,7 @@
             timedOutWords.push(vocab);
             showFeedback(false, `逾時未答｜${enp(vocab)}（${vocab.tw}）`);
             feedbackArea.classList.add('timeout-feedback');
-            setTimeout(() => {
-                if (gameScreen.classList.contains('hidden')) return;
-                if (currentQuestionIndex + 1 >= vocabList.length) endGame();
-                else nextQuestion(true);
-            }, 700);
+            setTimeout(showNextButton, 600);
         }
         const QUIZ_MODES = ['choice','match','spell','blank','listen'];
         const MODE_NAMES = { choice:'單字選擇題', match:'中英配對', spell:'拼字挑戰', blank:'填空題', listen:'聽力測驗' };
@@ -1309,7 +1324,9 @@
             feedbackArea.innerHTML = '';
         }
 
+        let nextShownAt = 0;
         function showNextButton() {
+            nextShownAt = Date.now();
             btnNext.classList.remove('hidden');
             // Auto focus next button for fast keyboard navigation
             btnNext.focus();
