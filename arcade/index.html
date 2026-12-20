@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英語遊戲遊樂場 — 8 款經典機制文法 × 單字挑戰</title>
+  <style>
+    :root {
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --soft: #f6f8fa;
+      --border: #dbe4e9;
+      --border-strong: #bfcfd8;
+      --text: #16242f;
+      --muted: #5a6d79;
+      --primary: #1f5f73;
+      --primary-hover: #184b5b;
+      --primary-soft: #e8f2f5;
+      --primary-line: #b7d3dc;
+      --sage: #2d7a67;
+      --sage-hover: #226252;
+      --sage-soft: #e7f4ef;
+      --sage-line: #b4dbce;
+      --amber: #c27820;
+      --amber-soft: #fdf5e7;
+      --amber-line: #edd1a0;
+      --rose: #b84a43;
+      --rose-soft: #fdf0ee;
+      --rose-line: #eec5c0;
+      --indigo: #4957a3;
+      --indigo-soft: #eef0fb;
+      --indigo-line: #c7cef2;
+      --shadow: 0 12px 30px rgba(22, 36, 47, 0.06), 0 2px 6px rgba(22, 36, 47, 0.03);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    .hidden { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 10% -5%, rgba(31, 95, 115, 0.1) 0%, transparent 45%),
+        radial-gradient(ellipse at 92% 0%, rgba(45, 122, 103, 0.09) 0%, transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; color: inherit; cursor: pointer; transition: transform .12s, background-color .15s, border-color .15s, box-shadow .15s, opacity .15s; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    button:active:not(:disabled) { transform: scale(0.97); }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--sage));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(31, 95, 115, 0.24);
+      flex-shrink: 0;
+    }
+    .brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.15; }
+    .brand p { margin: 0; font-size: 0.72rem; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pill:hover { background: var(--soft); border-color: var(--border-strong); }
+    .pill.primary { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary); }
+    .xp-pill { background: var(--amber-soft); border-color: var(--amber-line); color: #8c530e; font-variant-numeric: tabular-nums; }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: clamp(18px, 3vw, 26px);
+    }
+
+    /* Hub */
+    .hub-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .cat-tabs { display: inline-flex; background: #e6edf0; padding: 4px; border-radius: 14px; gap: 4px; }
+    .cat-tab { border: 0; background: transparent; padding: 8px 15px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; color: var(--muted); }
+    .cat-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+
+    .section-heading { margin: 0 0 12px; font-size: 0.98rem; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tag { font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); color: var(--muted); }
+    .tag.grammar { background: var(--indigo-soft); border-color: var(--indigo-line); color: var(--indigo); }
+    .tag.vocab { background: var(--sage-soft); border-color: var(--sage-line); color: var(--sage-hover); }
+    .tag.insp { background: var(--amber-soft); border-color: var(--amber-line); color: #8c530e; }
+
+    .games-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 960px) { .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 520px) { .games-grid { grid-template-columns: 1fr; } }
+
+    .game-card {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 4px 12px rgba(22, 36, 47, 0.03);
+    }
+    .game-card:hover { border-color: var(--primary-line); transform: translateY(-2px); box-shadow: 0 10px 22px rgba(22, 36, 47, 0.08); }
+    .game-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 10px; }
+    .game-card h3 { margin: 0; font-size: 0.98rem; font-weight: 800; }
+    .game-card p { margin: 4px 0 0; font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .game-insp { display: inline-block; margin-top: 8px; font-size: 0.68rem; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 2px 7px; border-radius: 999px; }
+    .game-meta { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 700; color: var(--primary); padding-top: 10px; border-top: 1px solid #edf2f5; }
+    .best-score { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+    .deck-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 14px; background: var(--soft); border: 1px solid var(--border); margin-bottom: 12px; }
+    .deck-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); font-size: 0.78rem; font-weight: 700; color: var(--muted); }
+    .deck-btn.active { background: var(--sage); border-color: var(--sage); color: #fff; }
+
+    .ref-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .ref-strip a {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .ref-strip a:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 9px 16px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.9rem; font-weight: 700; }
+    .btn:hover:not(:disabled) { background: var(--soft); }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(31, 95, 115, 0.2); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-sage { background: var(--sage); border-color: var(--sage); color: #fff; }
+    .btn-sage:hover:not(:disabled) { background: var(--sage-hover); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+    /* HUD */
+    .hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #edf2f5; }
+    .hud-left, .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-chip { padding: 4px 11px; border-radius: 999px; background: var(--soft); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .hud-chip.combo { background: var(--amber-soft); border-color: var(--amber-line); color: #8c530e; }
+    .hud-chip.hearts { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose); letter-spacing: 2px; }
+    .hud-chip.shield { background: var(--primary-soft); border-color: var(--primary-line); color: var(--primary); }
+    .prog-track { width: 100%; height: 8px; border-radius: 999px; background: #e8eef1; overflow: hidden; margin-bottom: 18px; }
+    .prog-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--sage)); transition: width .3s ease-out; }
+
+    /* Gold Quest Chests */
+    .chest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 620px; margin: 14px auto 0; }
+    @media (max-width: 520px) { .chest-grid { gap: 8px; } }
+    .chest-btn {
+      padding: 20px 10px;
+      border-radius: 18px;
+      border: 2px solid #e7c278;
+      background: linear-gradient(160deg, #fffaf0, #fef0d3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 #d9a74a;
+      font-weight: 800;
+      color: #7c4a08;
+    }
+    .chest-btn:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 10px 0 #d9a74a; }
+    .chest-btn.opened { box-shadow: none; transform: translateY(2px); background: var(--surface); border-color: var(--border); color: var(--text); }
+    .chest-btn.good { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-hover); }
+    .chest-btn.trap { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+    .chest-emoji { font-size: 2.2rem; line-height: 1; }
+
+    /* Group Sort */
+    .sort-stage { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .sort-card {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px 20px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff, #f5f9fb);
+      border: 2px solid var(--primary-line);
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(31, 95, 115, 0.1);
+    }
+    .sort-card .word { font-size: 1.85rem; font-weight: 900; color: var(--text); }
+    .sort-card .hint { font-size: 0.82rem; color: var(--muted); margin-top: 6px; font-weight: 600; }
+    .bucket-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 600px) { .bucket-grid { grid-template-columns: 1fr; } }
+    .bucket-btn {
+      padding: 18px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 0 rgba(22, 36, 47, 0.06);
+    }
+    .bucket-btn.adj { border-color: #93c5fd; background: #f0f7ff; color: #1d4ed8; }
+    .bucket-btn.verb { border-color: #86efac; background: #f0fdf4; color: #15803d; }
+    .bucket-btn.noun { border-color: #fcd34d; background: #fffbeb; color: #b45309; }
+    .bucket-btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(0.97); }
+    .bucket-btn strong { font-size: 1.05rem; }
+    .bucket-btn small { font-size: 0.76rem; opacity: 0.85; font-weight: 600; }
+    .bucket-btn.flash-ok { animation: pop .25s; box-shadow: 0 0 0 4px rgba(45, 122, 103, 0.35); }
+    .bucket-btn.flash-err { animation: shake .35s; }
+
+    /* Wordle */
+    .wordle-stage { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .wordle-clue {
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-line);
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .w-grid { display: flex; flex-direction: column; gap: 6px; }
+    .w-row { display: flex; gap: 6px; justify-content: center; }
+    .w-cell {
+      width: clamp(40px, 9.5vw, 52px);
+      height: clamp(40px, 9.5vw, 52px);
+      border-radius: 10px;
+      border: 2px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .w-cell.filled { border-color: #6b808c; }
+    .w-cell.exact { background: #2d7a67; border-color: #2d7a67; color: #fff; }
+    .w-cell.present { background: #d49426; border-color: #d49426; color: #fff; }
+    .w-cell.absent { background: #7f8c94; border-color: #7f8c94; color: #fff; }
+    .kb { width: 100%; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .kb-row { display: flex; justify-content: center; gap: 4px; }
+    .kb-key {
+      min-width: clamp(26px, 7.2vw, 40px);
+      height: 42px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #e9eff2;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .kb-key.wide { min-width: 56px; font-size: 0.74rem; background: var(--primary-soft); color: var(--primary); border-color: var(--primary-line); }
+    .kb-key.exact { background: #2d7a67; border-color: #2d7a67; color: #fff; }
+    .kb-key.present { background: #d49426; border-color: #d49426; color: #fff; }
+    .kb-key.absent { background: #9aa7af; border-color: #9aa7af; color: #fff; }
+
+    /* Save the Rocket (Hangman) */
+    .rocket-stage { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .rocket-sky {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #1b3a4b, #285b6d);
+      color: #fff;
+    }
+    .rocket-svg { width: 96px; height: 112px; transition: transform .7s ease-in; }
+    .rocket-svg.launch { transform: translateY(-90px) scale(1.08); }
+    .rocket-word {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: clamp(1.6rem, 4.5vw, 2.35rem);
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+
+    /* Bug Fixer, Scramble, Boss, Catch, Memory */
+    .bug-stage, .scr-stage { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .bug-prompt { text-align: center; font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+    .bug-tokens { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding: 22px 14px; border-radius: 16px; background: var(--soft); border: 1.5px solid var(--border); }
+    .token-btn { padding: 10px 15px; border-radius: 12px; border: 2px solid var(--border-strong); background: var(--surface); font-size: 1.12rem; font-weight: 800; box-shadow: 0 3px 0 rgba(22, 36, 47, 0.08); }
+    .token-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .token-btn.wrong-pick { border-color: var(--amber); background: var(--amber-soft); color: #8c530e; animation: shake .35s; }
+    .token-btn.found-bug { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); text-decoration: line-through; }
+    .token-btn.fixed-ok { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-hover); text-decoration: none; }
+    .fix-grid, .boss-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 660px; margin: 0 auto; width: 100%; }
+    @media (max-width: 520px) { .fix-grid, .boss-opts { grid-template-columns: 1fr; } }
+    .fix-opt, .boss-opt { padding: 14px 16px; border-radius: 13px; border: 1.5px solid var(--border-strong); background: var(--surface); font-size: 1rem; font-weight: 700; }
+    .boss-opt { text-align: left; display: flex; align-items: center; gap: 10px; }
+    .fix-opt:hover:not(:disabled), .boss-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .fix-opt.ok, .boss-opt.ok { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-hover); }
+    .fix-opt.err, .boss-opt.err { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); animation: shake .35s; }
+    .boss-q { max-width: 660px; margin: 0 auto 14px; padding: 22px 18px; border-radius: 16px; background: var(--soft); border: 1px solid var(--border); text-align: center; font-size: 1.18rem; font-weight: 800; }
+    .key-badge { width: 24px; height: 24px; border-radius: 7px; background: var(--soft); border: 1px solid var(--border); color: var(--muted); font-size: 0.74rem; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+
+    .scr-zh { text-align: center; padding: 16px; border-radius: 15px; background: var(--primary-soft); border: 1px solid var(--primary-line); }
+    .scr-zh .zh-text { font-size: 1.2rem; font-weight: 800; }
+    .scr-slot { min-height: 70px; padding: 12px; border-radius: 15px; border: 2px dashed var(--border-strong); background: var(--surface); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .scr-slot.ok { border-style: solid; border-color: var(--sage); background: var(--sage-soft); }
+    .scr-slot.err { border-style: solid; border-color: var(--rose); background: var(--rose-soft); animation: shake .35s; }
+    .scr-bank { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .word-chip { padding: 9px 14px; border-radius: 11px; border: 1.5px solid var(--border-strong); background: var(--surface); font-size: 0.98rem; font-weight: 700; box-shadow: 0 3px 0 rgba(22, 36, 47, 0.08); }
+    .word-chip.placed { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: none; }
+
+    .catch-arena { position: relative; width: 100%; height: 350px; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #1b4353 0%, #245b6e 65%, #2d7a67 100%); border: 2px solid #163744; user-select: none; }
+    .catch-target-bar { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 16px; background: rgba(255, 255, 255, 0.95); border-top: 2px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 10px; z-index: 5; }
+    .catch-target-bar .zh { font-size: 1.18rem; font-weight: 900; color: var(--primary); }
+    .fall-tile { position: absolute; transform: translateX(-50%); padding: 9px 18px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.85); background: #fff; color: var(--text); font-size: 1.02rem; font-weight: 800; box-shadow: 0 8px 18px rgba(0,0,0,0.22); white-space: nowrap; z-index: 3; }
+    .fall-tile:hover { background: var(--amber-soft); border-color: var(--amber); }
+    .fall-tile.hit { background: #dcfce7; border-color: #16a34a; color: #166534; transform: translateX(-50%) scale(1.22); opacity: 0; transition: transform .22s, opacity .22s; }
+    .fall-tile.bad { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    .mem-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 720px; margin: 0 auto; }
+    @media (max-width: 560px) { .mem-board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } }
+    .mem-card { aspect-ratio: 4 / 3; min-height: 76px; border-radius: 14px; border: 2px solid var(--border-strong); background: linear-gradient(145deg, var(--primary), #2c748a); color: #fff; font-weight: 800; font-size: 0.98rem; padding: 8px; display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+    .mem-card.face { background: var(--surface); color: var(--text); border-color: var(--primary); }
+    .mem-card.face.zh { color: var(--sage-hover); border-color: var(--sage); }
+    .mem-card.matched { background: var(--sage-soft); border-color: var(--sage); color: var(--sage-hover); opacity: .68; cursor: default; }
+
+    /* Feedback & Result */
+    .feedback { max-width: 680px; margin: 14px auto 0; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.5; }
+    .feedback.ok { background: var(--sage-soft); border-color: var(--sage-line); color: var(--sage-hover); animation: pop .2s; }
+    .feedback.err { background: var(--rose-soft); border-color: var(--rose-line); color: var(--rose); }
+    .result-box { text-align: center; max-width: 600px; margin: 0 auto; }
+    .result-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+    .rstat { padding: 14px 10px; border-radius: 14px; background: var(--soft); border: 1px solid var(--border); }
+    .rstat .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .rstat .val { font-size: 1.65rem; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .missed-list { text-align: left; background: var(--rose-soft); border: 1px solid var(--rose-line); border-radius: 14px; padding: 14px; margin-bottom: 16px; }
+    .missed-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .missed-chips span { padding: 3px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--rose-line); font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .toast { position: fixed; right: 18px; bottom: 18px; z-index: 60; padding: 10px 16px; border-radius: 12px; background: #16242f; color: #fff; font-size: 0.84rem; font-weight: 700; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2); }
+
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
+    @keyframes pop { 0% { transform: scale(0.95); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="15" x2="15.01" y1="13" y2="13"/><line x1="18" x2="18.01" y1="11" y2="11"/><rect width="20" height="12" x="2" y="6" rx="6"/></svg>
+        </div>
+        <div>
+          <h1>英語遊戲遊樂場</h1>
+          <p>參考 Blooket・Wordwall・Wordle・British Council 機制打造</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="../" class="pill" style="text-decoration:none;">← 單字測驗</a>
+        <span class="pill xp-pill">⭐ <span id="total-xp">0</span> XP</span>
+        <button id="btn-home-top" type="button" class="pill primary hidden">← 回大廳</button>
+        <button id="btn-mute" type="button" class="pill">🔊 音效開</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= LOBBY ================= -->
+    <section id="lobby-screen" class="card" style="display:flex;flex-direction:column;gap:20px;">
+      <div class="hub-bar">
+        <div>
+          <h2 style="margin:0;font-size:1.28rem;font-weight:900;">挑一關開始玩！</h2>
+          <p style="margin:3px 0 0;font-size:0.84rem;color:var(--muted);">結合國外最受歡迎的 8 款互動機制，結算可一鍵複製錯題貼回 <strong>TutorFlow</strong>。</p>
+        </div>
+        <div class="cat-tabs" id="cat-tabs">
+          <button type="button" class="cat-tab active" data-cat="all">全部（8）</button>
+          <button type="button" class="cat-tab" data-cat="grammar">文法（4）</button>
+          <button type="button" class="cat-tab" data-cat="vocab">單字（4）</button>
+        </div>
+      </div>
+
+      <!-- Grammar Games -->
+      <div id="group-grammar">
+        <h3 class="section-heading">
+          <span class="tag grammar">文法遊戲</span>
+          Lesson 1：It Rained a Lot Yesterday（天氣文法 p. 13–16 & p. 31）
+        </h3>
+        <div class="games-grid">
+          <button type="button" class="game-card" data-launch="gold">
+            <div>
+              <div class="game-icon" style="background:var(--amber-soft);color:var(--amber);font-size:1.4rem;">💰</div>
+              <h3>黃金寶箱文法戰</h3>
+              <p>答對天氣文法題就開 3 選 1 神秘寶箱！金幣、翻倍、護盾或炸彈刺激反轉。</p>
+              <span class="game-insp">參考 Blooket Gold Quest</span>
+            </div>
+            <div class="game-meta"><span>開寶箱 →</span><span class="best-score" id="best-gold">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="sort">
+            <div>
+              <div class="game-icon" style="background:var(--indigo-soft);color:var(--indigo);font-size:1.4rem;">🗂️</div>
+              <h3>三隊分類快手</h3>
+              <p>把 rainy / rains / a lot of rain 快速丟進「形容詞 / 動詞 / 名詞」桶子！</p>
+              <span class="game-insp">參考 Wordwall Group Sort</span>
+            </div>
+            <div class="game-meta"><span>開始分類 →</span><span class="best-score" id="best-sort">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="bug">
+            <div>
+              <div class="game-icon" style="background:var(--rose-soft);color:var(--rose);font-size:1.4rem;">🐛</div>
+              <h3>文法排雷大作戰</h3>
+              <p>每句藏了一個段考大陷阱！先點出「寫錯的字」，再選出正確修法！</p>
+              <span class="game-insp">參考 British Council 偵錯</span>
+            </div>
+            <div class="game-meta"><span>開始抓鬼 →</span><span class="best-score" id="best-bug">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="scramble">
+            <div>
+              <div class="game-icon" style="background:var(--primary-soft);color:var(--primary);font-size:1.4rem;">🧩</div>
+              <h3>句子拼圖王</h3>
+              <p>看中文把打散的英文單字拼成完整句子，練熟三種句型互換！</p>
+              <span class="game-insp">參考 Wordwall Unscramble</span>
+            </div>
+            <div class="game-meta"><span>開始拼句 →</span><span class="best-score" id="best-scramble">最高 —</span></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vocab Games -->
+      <div id="group-vocab">
+        <h3 class="section-heading">
+          <span class="tag vocab">單字遊戲</span>
+          選擇遊玩字庫
+        </h3>
+        <div class="deck-row" id="deck-row">
+          <button type="button" class="deck-btn active" data-deck="l1">L1 天氣重點（38 字）</button>
+          <button type="button" class="deck-btn" data-deck="learned">已教範圍 able–ceiling（262 字）</button>
+          <button type="button" class="deck-btn" data-deck="b01">下批新字 B01（celebrate–cheer 22 字）</button>
+          <button type="button" class="deck-btn" data-deck="c_now">C 開頭目前進度（35 字）</button>
+          <button type="button" class="deck-btn hidden" id="deck-mistakes-btn" data-deck="mistakes" style="border-color:var(--rose-line);color:var(--rose);">🔥 本機錯題本（0 字）</button>
+        </div>
+        <div class="games-grid">
+          <button type="button" class="game-card" data-launch="wordle">
+            <div>
+              <div class="game-icon" style="background:var(--sage-soft);color:var(--sage);font-size:1.4rem;">🟩</div>
+              <h3>單字密碼 Wordle</h3>
+              <p>看中文＋詞性提示，6 次內用綠/黃/灰線索猜出 4–7 字母單字！</p>
+              <span class="game-insp">參考 Wordle 推理機制</span>
+            </div>
+            <div class="game-meta"><span>破解密碼 →</span><span class="best-score" id="best-wordle">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="rocket">
+            <div>
+              <div class="game-icon" style="background:var(--rose-soft);color:var(--rose);font-size:1.4rem;">🚀</div>
+              <h3>猜字救火箭</h3>
+              <p>猜英文字母拼出單字！答錯少 1 格防護罩，全部猜對點火發射火箭。</p>
+              <span class="game-insp">參考 Hangman 改良版</span>
+            </div>
+            <div class="game-meta"><span>救出火箭 →</span><span class="best-score" id="best-rocket">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="catch">
+            <div>
+              <div class="game-icon" style="background:var(--primary-soft);color:var(--primary);font-size:1.4rem;">🎯</div>
+              <h3>單字流星打靶</h3>
+              <p>看下方中文意思，在英文單字球落到底部前搶先點中！訓練瞬間反應。</p>
+              <span class="game-insp">參考 Wordwall Arcade</span>
+            </div>
+            <div class="game-meta"><span>開始打靶 →</span><span class="best-score" id="best-catch">最高 —</span></div>
+          </button>
+
+          <button type="button" class="game-card" data-launch="memory">
+            <div>
+              <div class="game-icon" style="background:#eaf1fb;color:#3b5ba5;font-size:1.4rem;">🃏</div>
+              <h3>翻牌記憶大戰</h3>
+              <p>翻開中英文卡片配對，翻到英文自動唸出發音，挑戰最少步數通關！</p>
+              <span class="game-insp">參考 Wordwall Matching</span>
+            </div>
+            <div class="game-meta"><span>開始翻牌 →</span><span class="best-score" id="best-memory">最少 —</span></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Reference Strip -->
+      <div class="ref-strip">
+        <strong>🌐 想逛更多國外免費互動遊戲？</strong>
+        <a href="https://wordwall.net/tc/community/weather-grammar" target="_blank" rel="noreferrer">Wordwall 天氣文法</a>
+        <a href="https://learnenglishkids.britishcouncil.org/grammar-vocabulary/word-games" target="_blank" rel="noreferrer">British Council 遊戲</a>
+        <a href="https://www.gamestolearnenglish.com/" target="_blank" rel="noreferrer">Games to Learn English</a>
+        <a href="https://www.baamboozle.com/games" target="_blank" rel="noreferrer">Baamboozle 課堂競賽</a>
+      </div>
+    </section>
+
+    <!-- ================= PLAY ================= -->
+    <section id="play-screen" class="card hidden">
+      <div class="hud">
+        <div class="hud-left">
+          <span id="hud-title" style="font-size:1rem;font-weight:900;"></span>
+          <span id="hud-progress" class="hud-chip">1 / 8</span>
+        </div>
+        <div class="hud-right">
+          <span id="hud-shield" class="hud-chip shield hidden">🛡️ x0</span>
+          <span id="hud-hearts" class="hud-chip hearts hidden">♥♥♥</span>
+          <span id="hud-combo" class="hud-chip combo hidden">🔥 x2</span>
+          <span class="hud-chip" id="hud-score-wrap">分數 <span id="hud-score">0</span></span>
+        </div>
+      </div>
+      <div class="prog-track"><div id="prog-fill" class="prog-fill"></div></div>
+      <div id="stage"></div>
+      <div id="feedback" class="feedback hidden"></div>
+      <div style="text-align:center;margin-top:14px;">
+        <button id="btn-next" type="button" class="btn btn-primary hidden" style="min-width:180px;">下一題 →</button>
+      </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section id="result-screen" class="card hidden">
+      <div class="result-box">
+        <div style="font-size:3rem;line-height:1;">🏆</div>
+        <h2 id="res-title" style="margin:10px 0 4px;font-size:1.6rem;font-weight:900;">挑戰完成！</h2>
+        <p id="res-sub" style="margin:0;color:var(--muted);font-size:0.92rem;"></p>
+
+        <div class="result-stats">
+          <div class="rstat"><div class="lbl" id="res-score-lbl">本次分數</div><div id="res-score" class="val" style="color:var(--primary);">0</div></div>
+          <div class="rstat"><div class="lbl">正確率 / 結果</div><div id="res-acc" class="val" style="color:var(--sage);">100%</div></div>
+          <div class="rstat"><div class="lbl">獲得 XP</div><div id="res-xp" class="val" style="color:var(--amber);">+20</div></div>
+        </div>
+
+        <div id="res-missed-box" class="missed-list hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong style="color:var(--rose);font-size:0.92rem;">本輪易錯題（可複製貼回 TutorFlow 錯題庫）</strong>
+            <button id="btn-copy-missed" type="button" class="btn btn-sm btn-primary">📋 複製錯題</button>
+          </div>
+          <div id="res-missed-chips" class="missed-chips"></div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+          <button id="btn-play-again" type="button" class="btn btn-sage">🔄 再玩一局</button>
+          <button id="btn-back-lobby" type="button" class="btn btn-primary">回遊戲大廳</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const VOCAB_DECKS = {"l1":[{"en":"season","pos":"n.","tw":"季節"},{"en":"weather","pos":"n.","tw":"天氣"},{"en":"rainy","pos":"adj.","tw":"下雨的"},{"en":"wet","pos":"adj.","tw":"溼的"},{"en":"sunny","pos":"adj.","tw":"晴朗的"},{"en":"cloudy","pos":"adj.","tw":"多雲的；陰天的"},{"en":"windy","pos":"adj.","tw":"風大的"},{"en":"snowy","pos":"adj.","tw":"下雪的"},{"en":"spring","pos":"n.","tw":"春天"},{"en":"summer","pos":"n.","tw":"夏天"},{"en":"autumn","pos":"n.","tw":"秋天"},{"en":"winter","pos":"n.","tw":"冬天"},{"en":"sky","pos":"n.","tw":"天空"},{"en":"feel","pos":"v.","tw":"感覺"},{"en":"air","pos":"n.","tw":"空氣"},{"en":"common","pos":"adj.","tw":"普遍的"},{"en":"dark","pos":"adj.","tw":"黑暗的；深色的"},{"en":"forget","pos":"v.","tw":"忘記"},{"en":"umbrella","pos":"n.","tw":"雨傘"},{"en":"afraid","pos":"adj.","tw":"害怕的"},{"en":"heavy","pos":"adj.","tw":"大量的；重的"},{"en":"shower","pos":"n.","tw":"陣雨；淋浴"},{"en":"report","pos":"n./v.","tw":"報導；報告"},{"en":"under the weather","pos":"phr.","tw":"身體不舒服"},{"en":"sea level","pos":"n.","tw":"海平面"},{"en":"danger","pos":"n.","tw":"危險"},{"en":"fix","pos":"v.","tw":"解決；修理"},{"en":"build","pos":"v.","tw":"建造"},{"en":"far","pos":"adv.","tw":"遙遠地"},{"en":"fisherman","pos":"n.","tw":"漁夫"},{"en":"become","pos":"v.","tw":"變成"},{"en":"cry","pos":"v.","tw":"哭泣"},{"en":"live","pos":"v.","tw":"生活；居住"},{"en":"safe","pos":"adj.","tw":"安全的"},{"en":"protect","pos":"v.","tw":"保護"},{"en":"nature","pos":"n.","tw":"大自然"},{"en":"above","pos":"prep.","tw":"在……上面"},{"en":"lead to","pos":"phr.","tw":"導致"}],"learned":[{"en":"able","pos":"adj.","tw":"有能力的"},{"en":"about","pos":"prep.","tw":"有關"},{"en":"above","pos":"adv.","tw":"在上方"},{"en":"abroad","pos":"adv.","tw":"在國外"},{"en":"absent","pos":"adj.","tw":"缺席的"},{"en":"accept","pos":"v.","tw":"接受"},{"en":"accident","pos":"n.","tw":"意外"},{"en":"across","pos":"prep.","tw":"在…對面"},{"en":"act","pos":"n.","tw":"行為"},{"en":"action","pos":"n.","tw":"活動"},{"en":"active","pos":"adj.","tw":"積極的"},{"en":"activity","pos":"n.","tw":"活動"},{"en":"actor","pos":"n.","tw":"男演員"},{"en":"actress","pos":"n.","tw":"女演員"},{"en":"actually","pos":"adv.","tw":"確實"},{"en":"add","pos":"v.","tw":"增加"},{"en":"address","pos":"n.","tw":"地址"},{"en":"admire","pos":"v.","tw":"欽佩"},{"en":"adult","pos":"n.","tw":"成人"},{"en":"advertisement","pos":"n.","tw":"廣告"},{"en":"advice","pos":"n.","tw":"勸告"},{"en":"advise","pos":"v.","tw":"勸告"},{"en":"affect","pos":"v.","tw":"影響"},{"en":"afraid","pos":"adj.","tw":"害怕的"},{"en":"after","pos":"conj.","tw":"在…之後"},{"en":"afternoon","pos":"n.","tw":"下午"},{"en":"again","pos":"adv.","tw":"再度"},{"en":"against","pos":"prep.","tw":"靠著"},{"en":"age","pos":"n.","tw":"年齡"},{"en":"ago","pos":"adv.","tw":"…之前"},{"en":"agree","pos":"v.","tw":"同意"},{"en":"ahead","pos":"adv.","tw":"向前"},{"en":"aim","pos":"n.","tw":"目標"},{"en":"air","pos":"n.","tw":"空氣"},{"en":"airplane","pos":"n.","tw":"飛機"},{"en":"airport","pos":"n.","tw":"機場"},{"en":"alarm","pos":"n.","tw":"警報器"},{"en":"album","pos":"n.","tw":"相簿"},{"en":"alike","pos":"adv.","tw":"相同地"},{"en":"alive","pos":"adj.","tw":"活的"},{"en":"all","pos":"adj.","tw":"全部的"},{"en":"allow","pos":"v.","tw":"允許"},{"en":"almost","pos":"adv.","tw":"幾乎"},{"en":"alone","pos":"adv.","tw":"獨自地"},{"en":"along","pos":"prep.","tw":"沿著"},{"en":"aloud","pos":"adv.","tw":"大聲地"},{"en":"already","pos":"adv.","tw":"已經"},{"en":"also","pos":"adv.","tw":"也"},{"en":"altogether","pos":"adv.","tw":"總共"},{"en":"always","pos":"adv.","tw":"總是"},{"en":"ambulance","pos":"n.","tw":"救護車"},{"en":"among","pos":"prep.","tw":"在…之間"},{"en":"ancient","pos":"adj.","tw":"古代的"},{"en":"angel","pos":"n.","tw":"天使"},{"en":"anger","pos":"n.","tw":"憤怒"},{"en":"angry","pos":"adj.","tw":"生氣的"},{"en":"animal","pos":"n.","tw":"動物"},{"en":"ankle","pos":"n.","tw":"腳踝"},{"en":"another","pos":"adj.","tw":"另外的"},{"en":"answer","pos":"n.","tw":"答案"},{"en":"ant","pos":"n.","tw":"螞蟻"},{"en":"any","pos":"adj.","tw":"任何的"},{"en":"anyone","pos":"pron.","tw":"任何人"},{"en":"anything","pos":"n.","tw":"任何事物"},{"en":"anywhere","pos":"adv.","tw":"任何地方"},{"en":"apartment","pos":"n.","tw":"公寓"},{"en":"apologize","pos":"v.","tw":"道歉"},{"en":"appear","pos":"v.","tw":"出現"},{"en":"apple","pos":"n.","tw":"蘋果"},{"en":"appreciate","pos":"v.","tw":"欣賞"},{"en":"April","pos":"n.","tw":"四月"},{"en":"area","pos":"n.","tw":"地區"},{"en":"argue","pos":"v.","tw":"爭論"},{"en":"arm","pos":"n.","tw":"手臂"},{"en":"armchair","pos":"n.","tw":"扶手椅"},{"en":"army","pos":"n.","tw":"軍隊"},{"en":"around","pos":"adv.","tw":"在附近"},{"en":"arrange","pos":"v.","tw":"安排"},{"en":"arrive","pos":"v.","tw":"到達"},{"en":"art","pos":"n.","tw":"藝術"},{"en":"artist","pos":"n.","tw":"藝術家"},{"en":"as","pos":"prep.","tw":"像，如同"},{"en":"ask","pos":"v.","tw":"詢問"},{"en":"asleep","pos":"adj.","tw":"睡著的"},{"en":"assistant","pos":"n.","tw":"助手"},{"en":"assume","pos":"v.","tw":"假設"},{"en":"attack","pos":"n.","tw":"攻擊"},{"en":"attention","pos":"n.","tw":"注意力"},{"en":"August","pos":"n.","tw":"八月"},{"en":"aunt","pos":"n.","tw":"姑媽"},{"en":"autumn","pos":"n.","tw":"秋天"},{"en":"available","pos":"adj.","tw":"可獲得的"},{"en":"avoid","pos":"v.","tw":"避免"},{"en":"away","pos":"adv.","tw":"不在"},{"en":"baby","pos":"n.","tw":"嬰兒"},{"en":"baby sitter","pos":"n.","tw":"保母"},{"en":"back","pos":"n.","tw":"背部"},{"en":"backward(s)","pos":"adv.","tw":"向後地"},{"en":"bad","pos":"adj.","tw":"壞的"},{"en":"badminton","pos":"n.","tw":"羽毛球"},{"en":"bag","pos":"n.","tw":"袋子"},{"en":"bake","pos":"v.","tw":"烘烤"},{"en":"bakery","pos":"n.","tw":"麵包店"},{"en":"balcony","pos":"n.","tw":"陽臺"},{"en":"ball","pos":"n.","tw":"球"},{"en":"balloon","pos":"n.","tw":"氣球"},{"en":"banana","pos":"n.","tw":"香蕉"},{"en":"band","pos":"n.","tw":"樂團"},{"en":"bank","pos":"n.","tw":"銀行"},{"en":"barbecue","pos":"v.","tw":"火烤"},{"en":"barber","pos":"n.","tw":"理髮師"},{"en":"bark","pos":"v.","tw":"吠叫"},{"en":"base","pos":"n.","tw":"基礎"},{"en":"baseball","pos":"n.","tw":"棒球"},{"en":"basement","pos":"n.","tw":"地下室"},{"en":"basic","pos":"adj.","tw":"基礎的"},{"en":"basket","pos":"n.","tw":"籃子"},{"en":"basketball","pos":"n.","tw":"籃球"},{"en":"bat","pos":"n.","tw":"蝙蝠"},{"en":"bath","pos":"n.","tw":"沐浴"},{"en":"bathe","pos":"v.","tw":"沐浴"},{"en":"bathroom","pos":"n.","tw":"浴室"},{"en":"beach","pos":"n.","tw":"沙灘"},{"en":"bean","pos":"n.","tw":"豆子"},{"en":"bear","pos":"n.","tw":"熊"},{"en":"beard","pos":"n.","tw":"鬍鬚"},{"en":"beat","pos":"v.","tw":"拍打"},{"en":"beautiful","pos":"adj.","tw":"美麗的"},{"en":"beauty","pos":"n.","tw":"美貌"},{"en":"because","pos":"conj.","tw":"因為"},{"en":"become","pos":"v.","tw":"成為"},{"en":"bed","pos":"n.","tw":"床"},{"en":"bedroom","pos":"n.","tw":"臥室"},{"en":"bee","pos":"n.","tw":"蜜蜂"},{"en":"beef","pos":"n.","tw":"牛肉"},{"en":"beer","pos":"n.","tw":"啤酒"},{"en":"before","pos":"conj.","tw":"在…之前"},{"en":"begin","pos":"v.","tw":"開始"},{"en":"beginner","pos":"n.","tw":"初學者"},{"en":"beginning","pos":"n.","tw":"開始"},{"en":"behave","pos":"v.","tw":"表現"},{"en":"behind","pos":"adv.","tw":"在之後"},{"en":"believe","pos":"v.","tw":"相信"},{"en":"bell","pos":"n.","tw":"鈴"},{"en":"belong","pos":"v.","tw":"屬於"},{"en":"below","pos":"adv.","tw":"在下面"},{"en":"belt","pos":"n.","tw":"皮帶"},{"en":"bench","pos":"n.","tw":"長凳"},{"en":"besides","pos":"adv.","tw":"此外"},{"en":"between","pos":"prep.","tw":"在…之間"},{"en":"beyond","pos":"prep.","tw":"超出"},{"en":"bicycle","pos":"n.","tw":"腳踏車"},{"en":"big","pos":"adj.","tw":"大的"},{"en":"bill","pos":"n.","tw":"帳單；鈔票"},{"en":"biology","pos":"n.","tw":"生物學"},{"en":"bird","pos":"n.","tw":"鳥"},{"en":"birthday","pos":"n.","tw":"生日"},{"en":"bite","pos":"v.","tw":"咬"},{"en":"bitter","pos":"adj.","tw":"痛苦的"},{"en":"black","pos":"adj.","tw":"黑的"},{"en":"blackboard","pos":"n.","tw":"黑板"},{"en":"blame","pos":"v.","tw":"責怪"},{"en":"blank","pos":"adj.","tw":"空白的"},{"en":"blanket","pos":"n.","tw":"毯子"},{"en":"blind","pos":"adj.","tw":"失明的"},{"en":"block","pos":"n.","tw":"街區"},{"en":"blood","pos":"n.","tw":"血"},{"en":"bloody","pos":"adj.","tw":"血腥的"},{"en":"blow","pos":"v.","tw":"吹"},{"en":"blue","pos":"adj.","tw":"藍的"},{"en":"boat","pos":"n.","tw":"船"},{"en":"body","pos":"n.","tw":"身體"},{"en":"boil","pos":"v.","tw":"燒開"},{"en":"bomb","pos":"n.","tw":"炸彈"},{"en":"bone","pos":"n.","tw":"骨頭"},{"en":"book","pos":"n.","tw":"書"},{"en":"bookcase","pos":"n.","tw":"書櫥"},{"en":"bored","pos":"adj.","tw":"厭倦的"},{"en":"born","pos":"adj.","tw":"天生的"},{"en":"borrow","pos":"v.","tw":"借"},{"en":"boss","pos":"n.","tw":"老闆"},{"en":"both","pos":"pron.","tw":"兩者"},{"en":"bother","pos":"v.","tw":"使煩惱"},{"en":"bottle","pos":"n.","tw":"瓶子"},{"en":"bottom","pos":"n.","tw":"底部"},{"en":"bow","pos":"n.","tw":"弓"},{"en":"bowl","pos":"n.","tw":"碗"},{"en":"bowling","pos":"n.","tw":"保齡球"},{"en":"box","pos":"n.","tw":"箱子"},{"en":"boy","pos":"n.","tw":"男孩"},{"en":"brain","pos":"n.","tw":"腦"},{"en":"branch","pos":"n.","tw":"分店"},{"en":"brand","pos":"n.","tw":"品牌"},{"en":"brave","pos":"adj.","tw":"勇敢的"},{"en":"bread","pos":"n.","tw":"麵包"},{"en":"break","pos":"v.","tw":"弄壞"},{"en":"breakfast","pos":"n.","tw":"早餐"},{"en":"brick","pos":"n.","tw":"磚塊"},{"en":"bridge","pos":"n.","tw":"橋"},{"en":"brief","pos":"adj.","tw":"短暫的"},{"en":"bright","pos":"adj.","tw":"明亮的"},{"en":"bring","pos":"v.","tw":"帶來"},{"en":"broad","pos":"adj.","tw":"寬闊的"},{"en":"broadcast","pos":"v.","tw":"廣播"},{"en":"brother","pos":"n.","tw":"兄弟"},{"en":"brown","pos":"adj.","tw":"棕色的"},{"en":"brunch","pos":"n.","tw":"早午餐"},{"en":"brush","pos":"n.","tw":"刷子"},{"en":"bucket","pos":"n.","tw":"桶子"},{"en":"buffet","pos":"n.","tw":"自助餐"},{"en":"bug","pos":"n.","tw":"昆蟲"},{"en":"build","pos":"v.","tw":"建造"},{"en":"building","pos":"n.","tw":"建築物"},{"en":"bun","pos":"n.","tw":"圓麵包"},{"en":"bundle","pos":"n.","tw":"(一)包，束"},{"en":"burn","pos":"v.","tw":"燒"},{"en":"burst","pos":"v.","tw":"爆裂"},{"en":"bus","pos":"n.","tw":"公車"},{"en":"business","pos":"n.","tw":"商業"},{"en":"businessman","pos":"n.","tw":"商人"},{"en":"busy","pos":"adj.","tw":"忙碌的"},{"en":"but","pos":"conj.","tw":"但是"},{"en":"butter","pos":"n.","tw":"奶油"},{"en":"butterfly","pos":"n.","tw":"蝴蝶"},{"en":"button","pos":"n.","tw":"鈕扣"},{"en":"buy","pos":"v.","tw":"買"},{"en":"by","pos":"prep.","tw":"沿；用…方法"},{"en":"cabbage","pos":"n.","tw":"甘藍菜"},{"en":"cable","pos":"n.","tw":"電纜"},{"en":"cafeteria","pos":"n.","tw":"自助餐廳"},{"en":"cage","pos":"n.","tw":"鳥籠"},{"en":"cake","pos":"n.","tw":"蛋糕"},{"en":"calendar","pos":"n.","tw":"日曆"},{"en":"call","pos":"n.","tw":"呼叫"},{"en":"calm","pos":"adj.","tw":"平靜的"},{"en":"camera","pos":"n.","tw":"照相機"},{"en":"camp","pos":"v.","tw":"紮營"},{"en":"campus","pos":"n.","tw":"校園"},{"en":"can","pos":"aux.","tw":"能夠"},{"en":"cancel","pos":"v.","tw":"取消"},{"en":"cancer","pos":"n.","tw":"癌症"},{"en":"candle","pos":"n.","tw":"蠟燭"},{"en":"candy","pos":"n.","tw":"糖果"},{"en":"cap","pos":"n.","tw":"帽子"},{"en":"captain","pos":"n.","tw":"隊長"},{"en":"car","pos":"n.","tw":"車子"},{"en":"card","pos":"n.","tw":"卡片"},{"en":"care","pos":"v.","tw":"關心"},{"en":"careful","pos":"adj.","tw":"小心的"},{"en":"careless","pos":"adj.","tw":"粗心的"},{"en":"carpet","pos":"n.","tw":"地毯"},{"en":"carrot","pos":"n.","tw":"胡蘿蔔"},{"en":"carry","pos":"v.","tw":"拿，運送"},{"en":"cartoon","pos":"n.","tw":"卡通"},{"en":"case","pos":"n.","tw":"例子"},{"en":"cash","pos":"n.","tw":"現金"},{"en":"cassette","pos":"n.","tw":"卡帶"},{"en":"castle","pos":"n.","tw":"城堡"},{"en":"cat","pos":"n.","tw":"貓"},{"en":"catch","pos":"v.","tw":"追捕"},{"en":"cause","pos":"v.","tw":"導致"},{"en":"ceiling","pos":"n.","tw":"天花板"}],"b01":[{"en":"celebrate","pos":"v.","tw":"慶祝"},{"en":"cell","pos":"n.","tw":"細胞"},{"en":"cent","pos":"n.","tw":"分"},{"en":"center","pos":"n.","tw":"中央"},{"en":"centimeter","pos":"n.","tw":"公分"},{"en":"central","pos":"adj.","tw":"中央的"},{"en":"century","pos":"n.","tw":"世紀"},{"en":"cereal","pos":"n.","tw":"穀類食物"},{"en":"certain","pos":"adj.","tw":"確實的"},{"en":"chair","pos":"n.","tw":"椅子"},{"en":"chalk","pos":"n.","tw":"粉筆"},{"en":"chance","pos":"n.","tw":"機會"},{"en":"change","pos":"v.","tw":"改變"},{"en":"channel","pos":"n.","tw":"電視臺"},{"en":"character","pos":"n.","tw":"性格"},{"en":"charge","pos":"v.","tw":"收費"},{"en":"chart","pos":"n.","tw":"圖表"},{"en":"chase","pos":"v.","tw":"追趕"},{"en":"cheap","pos":"adj.","tw":"便宜的"},{"en":"cheat","pos":"v.","tw":"欺騙"},{"en":"check","pos":"v.","tw":"檢查"},{"en":"cheer","pos":"v.","tw":"歡呼"}],"c_now":[{"en":"cabbage","pos":"n.","tw":"甘藍菜"},{"en":"cable","pos":"n.","tw":"電纜"},{"en":"cafeteria","pos":"n.","tw":"自助餐廳"},{"en":"cage","pos":"n.","tw":"鳥籠"},{"en":"cake","pos":"n.","tw":"蛋糕"},{"en":"calendar","pos":"n.","tw":"日曆"},{"en":"call","pos":"n.","tw":"呼叫"},{"en":"calm","pos":"adj.","tw":"平靜的"},{"en":"camera","pos":"n.","tw":"照相機"},{"en":"camp","pos":"v.","tw":"紮營"},{"en":"campus","pos":"n.","tw":"校園"},{"en":"can","pos":"aux.","tw":"能夠"},{"en":"cancel","pos":"v.","tw":"取消"},{"en":"cancer","pos":"n.","tw":"癌症"},{"en":"candle","pos":"n.","tw":"蠟燭"},{"en":"candy","pos":"n.","tw":"糖果"},{"en":"cap","pos":"n.","tw":"帽子"},{"en":"captain","pos":"n.","tw":"隊長"},{"en":"car","pos":"n.","tw":"車子"},{"en":"card","pos":"n.","tw":"卡片"},{"en":"care","pos":"v.","tw":"關心"},{"en":"careful","pos":"adj.","tw":"小心的"},{"en":"careless","pos":"adj.","tw":"粗心的"},{"en":"carpet","pos":"n.","tw":"地毯"},{"en":"carrot","pos":"n.","tw":"胡蘿蔔"},{"en":"carry","pos":"v.","tw":"拿，運送"},{"en":"cartoon","pos":"n.","tw":"卡通"},{"en":"case","pos":"n.","tw":"例子"},{"en":"cash","pos":"n.","tw":"現金"},{"en":"cassette","pos":"n.","tw":"卡帶"},{"en":"castle","pos":"n.","tw":"城堡"},{"en":"cat","pos":"n.","tw":"貓"},{"en":"catch","pos":"v.","tw":"追捕"},{"en":"cause","pos":"v.","tw":"導致"},{"en":"ceiling","pos":"n.","tw":"天花板"}]};
+
+    // Grammar Datasets (康軒二上 麻辣講義 L1 p.13-16 & p.31)
+    const BOSS_QUESTIONS = [
+      { q: '______ is the weather ______ in spring? Is it warm?', opts: ['What; ×', 'What; like', 'How; like', 'How; for'], ans: 1, exp: 'What 必帶 like，How 不帶 like！' },
+      { q: '______ was the weather in Tainan yesterday?', opts: ['What', 'How', 'When', 'Which'], ans: 1, exp: '句尾沒有 like，直接選 How！' },
+      { q: 'Take an umbrella. It is ______ outside now.', opts: ['rain', 'rains', 'raining', 'rained'], ans: 2, exp: 'is + now（現在進行式），用 is raining。' },
+      { q: 'There ______ a lot of ______ in Taipei in winter.', opts: ['are; rains', 'are; rain', 'is; rains', 'is; rain'], ans: 3, exp: 'rain 不可數不加 s，配單數 There is。' },
+      { q: 'It sometimes ______ in the mountains here in winter.', opts: ['snowy', 'snows', 'snowing', 'a lot of snow'], ans: 1, exp: '主詞 It 無 be 動詞，表達習慣用動詞三單 snows。' },
+      { q: 'A: ______ a lot in Seoul in January?  B: Yes, very cold.', opts: ['Is it snow', 'Does it snow', 'Is there snow', 'Do we have snowy'], ans: 1, exp: '搭配 a lot 修飾動詞 snow，助動詞問句用 Does it snow？' },
+      { q: 'A: ______ much snow here yesterday?  B: Yes, ______ snowy.', opts: ['Was there; it was', 'Was there; it were', 'Were there; it was', 'Were there; it were'], ans: 0, exp: 'snow 不可數配 Was there；天氣主詞 it 配 was。' },
+      { q: 'It ______ a lot in New York last January.', opts: ['snows', 'snowy', 'a lot of snow', 'snowed'], ans: 3, exp: 'last January 是過去式，動詞加 ed → snowed。' },
+      { q: 'We have ______ rain in summer. Bring a raincoat!', opts: ['a lot', 'a lot of', 'many', 'heavily'], ans: 1, exp: '後面有名詞 rain（不可數），要選牽著名詞的 a lot of。' },
+      { q: 'It rained ______ last night, so the ground is still wet.', opts: ['heavy', 'a lot of', 'heavily', 'much'], ans: 2, exp: '修飾動詞 rained 要用副詞 heavily！' },
+      { q: '______ it rainy here in summer? — No, it is usually sunny.', opts: ['Is', 'Does', 'Do', 'Are'], ans: 0, exp: 'rainy 是形容詞，配 be 動詞 Is it rainy...？' },
+      { q: 'It was ______ yesterday, so we went to the beach.', opts: ['sun', 'suny', 'sunny', 'sunning'], ans: 2, exp: 'was 後放形容詞；sun 重複字尾 n 加 y → sunny。' }
+    ];
+
+    const SORT_ITEMS = [
+      { word: 'rainy', bucket: 'adj', hint: '例：It is ______ today.', exp: 'rainy 是形容詞，放在 be 動詞後面（It is rainy）。' },
+      { word: 'sunny', bucket: 'adj', hint: '例：It was ______ yesterday.', exp: 'sunny 是形容詞（sun 重複字尾 n 加 y）。' },
+      { word: 'cloudy', bucket: 'adj', hint: '例：It is ______ in Taipei.', exp: 'cloudy 是形容詞，表示多雲的。' },
+      { word: 'windy', bucket: 'adj', hint: '例：It is very ______ here.', exp: 'windy 是形容詞，表示風大的。' },
+      { word: 'foggy', bucket: 'adj', hint: '例：It is ______ this morning.', exp: 'foggy 是形容詞（fog 重複字尾 g 加 y）。' },
+      { word: 'snowy', bucket: 'adj', hint: '例：It is ______ in winter.', exp: 'snowy 是形容詞，表示下雪的、積雪的。' },
+      { word: 'rains', bucket: 'verb', hint: '例：It ______ a lot here.', exp: 'rains 是三單動詞，搭配主詞 It 與副詞 a lot。' },
+      { word: 'is raining', bucket: 'verb', hint: '例：Look! It ______ now.', exp: 'is raining 是現在進行式動詞，表示「正在下雨」。' },
+      { word: 'snowed', bucket: 'verb', hint: '例：It ______ last night.', exp: 'snowed 是過去式動詞，表示「昨天下雪了」。' },
+      { word: 'snows', bucket: 'verb', hint: '例：It often ______ in Japan.', exp: 'snows 是動詞三單，前面不能加 be 動詞。' },
+      { word: 'rained heavily', bucket: 'verb', hint: '例：It ______ yesterday.', exp: 'rained 是動詞，配副詞 heavily 修飾雨勢很大。' },
+      { word: "doesn't snow", bucket: 'verb', hint: '例：It ______ in summer.', exp: "doesn't + 原形動詞 snow 表否定習慣。" },
+      { word: 'a lot of rain', bucket: 'noun', hint: '例：There is ______ today.', exp: 'a lot of rain 是名詞片語，rain 不可數不加 s。' },
+      { word: 'much snow', bucket: 'noun', hint: '例：They have ______ in winter.', exp: 'much snow 是不可數名詞片語，配 They have / There is。' },
+      { word: 'heavy rain', bucket: 'noun', hint: '例：We had ______ last night.', exp: 'heavy 是形容詞，修飾名詞 rain（heavy rain 大雨）。' },
+      { word: 'a little snow', bucket: 'noun', hint: '例：There was ______ here.', exp: 'a little 後接不可數名詞 snow（一點點雪）。' },
+      { word: 'lots of wind', bucket: 'noun', hint: '例：Hsinchu has ______.', exp: 'wind 當名詞不可數，配 Hsinchu has / There is。' }
+    ];
+
+    const BUG_QUESTIONS = [
+      { tokens: ['How', 'is', 'the', 'weather', 'like', 'today?'], bugIndex: 4, fixes: ['(刪掉 like)', 'for', 'with', 'about'], correctFix: '(刪掉 like)', explain: '口訣：「How 不帶 like」！要留 like 就要把開頭改成 What。' },
+      { tokens: ['What', 'was', 'the', 'weather', 'yesterday?'], bugIndex: 0, fixes: ['How', 'Where', 'When', 'Which'], correctFix: 'How', explain: '句尾沒有 like，疑問詞要用 How！' },
+      { tokens: ['Look!', 'It', 'is', 'rain', 'outside', 'now.'], bugIndex: 3, fixes: ['raining', 'rains', 'rained', 'raines'], correctFix: 'raining', explain: '有 is 又有 now（進行式），要改 is raining，不能寫 is rain！' },
+      { tokens: ['It', 'has', 'a', 'lot', 'of', 'snow', 'in', 'Japan.'], bugIndex: 0, fixes: ['They', 'It is', 'It was', 'Weather'], correctFix: 'They', explain: 'It 不能「擁有」雪！表達有很多雪用 They/We have 或 There is。' },
+      { tokens: ['There', 'are', 'a', 'lot', 'of', 'rain', 'in', 'Taipei.'], bugIndex: 1, fixes: ['is', 'were', 'have', 'be'], correctFix: 'is', explain: 'rain 是不可數名詞，永遠配單數 There is！' },
+      { tokens: ['There', 'is', 'much', 'rains', 'in', 'summer.'], bugIndex: 3, fixes: ['rain', 'rainy', 'raining', 'rained'], correctFix: 'rain', explain: 'rain 當名詞不可數，永遠不加 s！' },
+      { tokens: ['It', 'snows', 'a', 'lot', 'of', 'in', 'winter.'], bugIndex: 4, fixes: ['(刪掉 of)', 'many', 'very', 'much'], correctFix: '(刪掉 of)', explain: 'of 後面一定要牽著「名詞」！修飾動詞只要用 a lot。' },
+      { tokens: ['It', 'was', 'suny', 'and', 'warm', 'yesterday.'], bugIndex: 2, fixes: ['sunny', 'sun', 'sunning', 'suns'], correctFix: 'sunny', explain: 'sun 變形容詞要重複字尾 n 再加 y ➔ sunny！' },
+      { tokens: ['It', 'rained', 'heavy', 'last', 'night.'], bugIndex: 2, fixes: ['heavily', 'lots', 'many', 'a lot of'], correctFix: 'heavily', explain: 'rained 是動詞，修飾動詞要用副詞 heavily！' },
+      { tokens: ['Is', 'it', 'snow', 'a', 'lot', 'in', 'Korea?'], bugIndex: 0, fixes: ['Does', 'Do', 'Are', 'Was'], correctFix: 'Does', explain: 'snow 在此是動詞，問習慣用助動詞 Does it snow...？' }
+    ];
+
+    const SCRAMBLE_QUESTIONS = [
+      { tag: '問法（How）', zh: '昨天台北的天氣如何？', words: ['How', 'was', 'the', 'weather', 'in', 'Taipei', 'yesterday?'] },
+      { tag: '問法（What...like）', zh: '今天高雄的天氣如何？', words: ['What', 'is', 'the', 'weather', 'like', 'in', 'Kaohsiung', 'today?'] },
+      { tag: '形容詞隊', zh: '基隆冬天常多雨。', words: ['It', 'is', 'often', 'rainy', 'in', 'Keelung', 'in', 'winter.'] },
+      { tag: '動詞隊', zh: '台北冬天常常下很多雨。', words: ['It', 'rains', 'a', 'lot', 'in', 'Taipei', 'in', 'winter.'] },
+      { tag: '動詞隊（進行式）', zh: '外面現在正在下大雨。', words: ['It', 'is', 'raining', 'hard', 'outside', 'now.'] },
+      { tag: '名詞隊（We have）', zh: '我們昨天有很多雪。', words: ['We', 'had', 'a', 'lot', 'of', 'snow', 'yesterday.'] },
+      { tag: '名詞隊（There is）', zh: '北海道冬天有很多雪。', words: ['There', 'is', 'a', 'lot', 'of', 'snow', 'in', 'Hokkaido', 'in', 'winter.'] },
+      { tag: '否定句（動詞）', zh: '屏東冬天不下雪。', words: ['It', "doesn't", 'snow', 'in', 'Pingtung', 'in', 'winter.'] }
+    ];
+
+    // Stats storage
+    const LS_KEY = 'englishArcade_v2';
+    const loadStats = () => { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch { return {}; } };
+    const saveStats = (st) => { try { localStorage.setItem(LS_KEY, JSON.stringify(st)); } catch {} renderStats(); };
+    function recordResult(gameId, val, xpEarned, lower = false) {
+      const st = loadStats();
+      st.xp = (st.xp || 0) + xpEarned;
+      st.best = st.best || {};
+      if (st.best[gameId] === undefined || (lower ? val < st.best[gameId] : val > st.best[gameId])) {
+        st.best[gameId] = val;
+      }
+      saveStats(st);
+    }
+    function renderStats() {
+      const st = loadStats(), b = st.best || {};
+      document.getElementById('total-xp').textContent = st.xp || 0;
+      ['gold', 'sort', 'bug', 'scramble', 'wordle', 'rocket', 'catch'].forEach(k => {
+        const el = document.getElementById('best-' + k);
+        if (el) el.textContent = b[k] !== undefined ? `最高 ${b[k]}` : '最高 —';
+      });
+      document.getElementById('best-memory').textContent = b.memory !== undefined ? `最少 ${b.memory} 步` : '最少 —';
+    }
+
+    // Audio
+    let audioCtx = null, muted = false;
+    const initAudio = () => { const C = window.AudioContext || window.webkitAudioContext; if (C && !audioCtx) audioCtx = new C(); if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); };
+    function beep(freq, t = 0, d = 0.12, type = 'sine', v = 0.08) {
+      if (muted) return; initAudio(); if (!audioCtx) return;
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(v, audioCtx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + d);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + d);
+    }
+    const sfxOk = () => { beep(523.25, 0, .12); beep(659.25, .05, .12); beep(783.99, .1, .18); };
+    const sfxErr = () => { beep(196, 0, .12, 'sawtooth', .04); beep(155, .08, .2, 'sawtooth', .04); };
+    const sfxCoin = () => { beep(987.77, 0, .08, 'triangle', .09); beep(1318.5, .07, .18, 'triangle', .09); };
+    const sfxWin = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, i * .1, .2, 'triangle', .07));
+    function speak(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; window.speechSynthesis.speak(u); } catch {}
+    }
+    document.getElementById('btn-mute').addEventListener('click', (e) => { muted = !muted; e.target.textContent = muted ? '🔇 音效關' : '🔊 音效開'; });
+
+    let toastT = null;
+    function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('hidden'), 2400); }
+    function shuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+    // Shared localStorage with vocab-quiz (same GitHub Pages origin!)
+    const LS_SHARED_MISTAKES = 'vocabMaster_savedMistakes_v1';
+    function loadSharedMistakes() {
+      try {
+        const raw = localStorage.getItem(LS_SHARED_MISTAKES);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.filter(w => w && w.en) : [];
+      } catch { return []; }
+    }
+    function syncSharedMistakeDeckBtn() {
+      const list = loadSharedMistakes();
+      const btn = document.getElementById('deck-mistakes-btn');
+      if (!btn) return;
+      btn.textContent = `🔥 本機錯題本（${list.length} 字）`;
+      btn.classList.toggle('hidden', list.length < 4);
+    }
+    function saveVocabMissedToShared(entries) {
+      if (!entries.length) return;
+      const cur = loadSharedMistakes();
+      const map = new Map(cur.map(w => [w.en.toLowerCase(), w]));
+      for (const w of entries) {
+        if (!w || !w.en) continue;
+        const k = w.en.toLowerCase();
+        if (!map.has(k)) map.set(k, { en: w.en, pos: w.pos || '', tw: w.tw || '' });
+      }
+      try { localStorage.setItem(LS_SHARED_MISTAKES, JSON.stringify(Array.from(map.values()))); } catch {}
+      syncSharedMistakeDeckBtn();
+    }
+
+    // Global state
+    let selectedDeck = 'l1', currentGame = null;
+    let score = 0, combo = 0, hearts = 3, shields = 0, idx = 0, total = 0, correct = 0, missed = [];
+    let nextFn = null, keyHandler = null, catchRaf = null, catchActive = false;
+
+    function cleanup() {
+      catchActive = false;
+      if (catchRaf) { cancelAnimationFrame(catchRaf); catchRaf = null; }
+      if (keyHandler) { document.removeEventListener('keydown', keyHandler); keyHandler = null; }
+    }
+    function showScreen(id) {
+      cleanup();
+      ['lobby-screen', 'play-screen', 'result-screen'].forEach(s => document.getElementById(s).classList.toggle('hidden', s !== id));
+      document.getElementById('btn-home-top').classList.toggle('hidden', id === 'lobby-screen');
+    }
+    document.getElementById('btn-home-top').addEventListener('click', () => showScreen('lobby-screen'));
+    document.getElementById('btn-back-lobby').addEventListener('click', () => showScreen('lobby-screen'));
+    document.getElementById('btn-play-again').addEventListener('click', () => launchGame(currentGame));
+
+    document.querySelectorAll('#cat-tabs .cat-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cat-tabs .cat-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const c = btn.dataset.cat;
+        document.getElementById('group-grammar').classList.toggle('hidden', c === 'vocab');
+        document.getElementById('group-vocab').classList.toggle('hidden', c === 'grammar');
+      });
+    });
+    document.querySelectorAll('#deck-row .deck-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#deck-row .deck-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDeck = btn.dataset.deck;
+      });
+    });
+    document.querySelectorAll('[data-launch]').forEach(c => c.addEventListener('click', () => launchGame(c.dataset.launch)));
+
+    function hud(title, prog, pct, opts = {}) {
+      document.getElementById('hud-title').textContent = title;
+      document.getElementById('hud-progress').textContent = prog;
+      document.getElementById('prog-fill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      document.getElementById('hud-score-wrap').innerHTML = `${opts.scoreLabel || '分數'} <span id="hud-score">${score}</span>`;
+      const c = document.getElementById('hud-combo');
+      c.classList.toggle('hidden', combo < 2);
+      c.textContent = `🔥 x${Math.min(combo, 4)}`;
+      const h = document.getElementById('hud-hearts');
+      h.classList.toggle('hidden', !opts.hearts);
+      h.textContent = '♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(Math.max(0, 3 - hearts));
+      const sh = document.getElementById('hud-shield');
+      sh.classList.toggle('hidden', !opts.showShield || shields <= 0);
+      sh.textContent = `🛡️ x${shields}`;
+    }
+    function setFeedback(ok, html) {
+      const fb = document.getElementById('feedback');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'err');
+      fb.innerHTML = html;
+      fb.classList.remove('hidden');
+    }
+    function hideFeedback() {
+      document.getElementById('feedback').classList.add('hidden');
+      document.getElementById('btn-next').classList.add('hidden');
+    }
+    document.getElementById('btn-next').addEventListener('click', () => { if (nextFn) nextFn(); });
+
+    function showResult(title, sub, accText, xp, scoreLbl = '本次分數', lower = false, metric = null) {
+      cleanup();
+      sfxWin();
+      recordResult(currentGame, metric !== null ? metric : score, xp, lower);
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-sub').textContent = sub;
+      document.getElementById('res-score-lbl').textContent = scoreLbl;
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-acc').textContent = accText;
+      document.getElementById('res-xp').textContent = `+${xp}`;
+      const mb = document.getElementById('res-missed-box');
+      if (missed.length) {
+        mb.classList.remove('hidden');
+        document.getElementById('res-missed-chips').innerHTML = missed.map(m => `<span>${m.label}</span>`).join('');
+        // Sync missed single vocab words to shared vocab-quiz mistake bank
+        const vocabOnly = missed.filter(m => m.vocabObj).map(m => m.vocabObj);
+        if (vocabOnly.length) saveVocabMissedToShared(vocabOnly);
+      } else {
+        mb.classList.add('hidden');
+      }
+      showScreen('result-screen');
+    }
+    document.getElementById('btn-copy-missed').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(missed.map(m => m.copy).join('\n')); toast('已複製錯題，可直接貼回 TutorFlow 錯題庫！'); }
+      catch { toast('複製失敗'); }
+    });
+
+    const getDeck = () => {
+      if (selectedDeck === 'mistakes') {
+        const shared = loadSharedMistakes();
+        if (shared.length >= 4) return shared;
+      }
+      return VOCAB_DECKS[selectedDeck] || VOCAB_DECKS.l1;
+    };
+
+    function launchGame(game) {
+      currentGame = game;
+      score = 0; combo = 0; hearts = 3; shields = 0; idx = 0; correct = 0; missed = [];
+      hideFeedback();
+      showScreen('play-screen');
+      if (game === 'gold') startGoldQuest();
+      else if (game === 'sort') startGroupSort();
+      else if (game === 'bug') startBugGame();
+      else if (game === 'scramble') startScrambleGame();
+      else if (game === 'wordle') startWordle();
+      else if (game === 'rocket') startRocket();
+      else if (game === 'catch') startCatch();
+      else if (game === 'memory') startMemory();
+    }
+
+    // ============ 1. GOLD QUEST (Blooket-style) ============
+    let goldList = [];
+    function startGoldQuest() {
+      goldList = shuffle(BOSS_QUESTIONS).slice(0, 8);
+      total = goldList.length;
+      score = 100; // starting coins
+      renderGoldQuestion();
+    }
+    function renderGoldQuestion() {
+      hideFeedback();
+      const q = goldList[idx];
+      hud('💰 黃金寶箱文法戰', `第 ${idx + 1} / ${total} 題`, (idx / total) * 100, { scoreLabel: '🪙 金幣', showShield: true });
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `<div class="boss-q">${q.q}</div>`;
+      const grid = document.createElement('div'); grid.className = 'boss-opts';
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'boss-opt';
+        b.innerHTML = `<span class="key-badge">${['A','B','C','D'][i]}</span><span>${opt}</span>`;
+        b.addEventListener('click', () => {
+          Array.from(grid.children).forEach(x => x.disabled = true);
+          if (i === q.ans) {
+            sfxOk(); b.classList.add('ok'); combo++; correct++;
+            setFeedback(true, `<strong>答對了！</strong> ${q.exp} <strong>快選一個寶箱開獎！</strong>`);
+            renderGoldChests(stage);
+          } else {
+            sfxErr(); b.classList.add('err');
+            Array.from(grid.children)[q.ans].classList.add('ok');
+            combo = 0;
+            missed.push({ label: q.q, copy: `${q.q} → 正解：${q.opts[q.ans]}（${q.exp}）` });
+            setFeedback(false, `<strong>正解：${q.opts[q.ans]}</strong> — ${q.exp}`);
+            const nb = document.getElementById('btn-next');
+            nb.textContent = idx === total - 1 ? '結算金幣 🏆' : '下一題 →';
+            nb.classList.remove('hidden');
+            nextFn = () => { idx++; idx < total ? renderGoldQuestion() : showResult('寶箱冒險結束！', `你總共帶走 ${score} 枚金幣！`, `${Math.round((correct / total) * 100)}%`, 30 + correct * 6, '🪙 最終金幣'); };
+          }
+        });
+        grid.appendChild(b);
+      });
+      stage.appendChild(grid);
+    }
+    function renderGoldChests(stage) {
+      const outcomes = shuffle([
+        { emoji: '🪙', label: '+80 金幣', kind: 'good', apply: () => { score += 80; return '賺到 +80 金幣！'; } },
+        { emoji: '💎', label: '+150 金幣', kind: 'good', apply: () => { score += 150; return '挖到大鑽石 +150 金幣！'; } },
+        { emoji: '✖️', label: '金幣 ×2', kind: 'good', apply: () => { score = score * 2; return '超幸運！總金幣直接翻倍！'; } },
+        { emoji: '🛡️', label: '免費護盾 +1', kind: 'good', apply: () => { shields++; return '獲得護盾，下次抽到炸彈可擋下！'; } },
+        { emoji: '💣', label: '掉 25% 金幣', kind: 'trap', apply: () => { if (shields > 0) { shields--; return '護盾擋下炸彈了！金幣零損失！'; } const loss = Math.round(score * 0.25); score = Math.max(0, score - loss); return `踩到小炸彈，掉了 ${loss} 金幣！`; } }
+      ]).slice(0, 3);
+      const wrap = document.createElement('div');
+      wrap.className = 'chest-grid';
+      let picked = false;
+      outcomes.forEach((out, i) => {
+        const cb = document.createElement('button');
+        cb.type = 'button'; cb.className = 'chest-btn';
+        cb.innerHTML = `<span class="chest-emoji">🧰</span><span>寶箱 ${i + 1}</span>`;
+        cb.addEventListener('click', () => {
+          if (picked) return; picked = true;
+          const msg = out.apply();
+          if (out.kind === 'good') sfxCoin(); else sfxErr();
+          Array.from(wrap.children).forEach((el, k) => {
+            el.disabled = true;
+            el.classList.add('opened');
+            el.innerHTML = `<span class="chest-emoji">${outcomes[k].emoji}</span><span>${outcomes[k].label}</span>`;
+            if (k === i) el.classList.add(out.kind);
+          });
+          setFeedback(out.kind === 'good', `<strong>${msg}</strong>`);
+          hud('💰 黃金寶箱文法戰', `第 ${idx + 1} / ${total} 題`, ((idx + 1) / total) * 100, { scoreLabel: '🪙 金幣', showShield: true });
+          const nb = document.getElementById('btn-next');
+          nb.textContent = idx === total - 1 ? '結算金幣 🏆' : '下一題 →';
+          nb.classList.remove('hidden');
+          nextFn = () => { idx++; idx < total ? renderGoldQuestion() : showResult('寶箱冒險結束！', `你總共帶走 ${score} 枚金幣！`, `${Math.round((correct / total) * 100)}%`, 30 + correct * 6, '🪙 最終金幣'); };
+        });
+        wrap.appendChild(cb);
+      });
+      stage.appendChild(wrap);
+    }
+
+    // ============ 2. GROUP SORT (Wordwall-style) ============
+    let sortList = [];
+    function startGroupSort() {
+      sortList = shuffle(SORT_ITEMS).slice(0, 12);
+      total = sortList.length;
+      renderSortCard();
+    }
+    function renderSortCard() {
+      hideFeedback();
+      const item = sortList[idx];
+      hud('🗂️ 三隊分類快手', `${idx + 1} / ${total}`, (idx / total) * 100);
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `
+        <div class="sort-stage">
+          <div class="sort-card">
+            <div class="word">${item.word}</div>
+            <div class="hint">${item.hint}</div>
+          </div>
+          <div class="bucket-grid">
+            <button type="button" class="bucket-btn adj" data-b="adj"><strong>🟦 形容詞隊</strong><small>配 It is / was（按 1）</small></button>
+            <button type="button" class="bucket-btn verb" data-b="verb"><strong>🟩 動詞隊</strong><small>配 It + V. / 進行式（按 2）</small></button>
+            <button type="button" class="bucket-btn noun" data-b="noun"><strong>🟧 名詞隊</strong><small>配 We have / There is（按 3）</small></button>
+          </div>
+        </div>`;
+      let locked = false;
+      const pick = (bKey, btnEl) => {
+        if (locked) return; locked = true;
+        Array.from(stage.querySelectorAll('.bucket-btn')).forEach(x => x.disabled = true);
+        if (bKey === item.bucket) {
+          sfxOk(); btnEl.classList.add('flash-ok');
+          combo++; correct++; score += 10 + (combo - 1) * 3;
+          setFeedback(true, `<strong>分對了！</strong> ${item.exp}`);
+        } else {
+          sfxErr(); btnEl.classList.add('flash-err');
+          combo = 0;
+          const map = { adj: '形容詞隊', verb: '動詞隊', noun: '名詞隊' };
+          missed.push({ label: item.word, copy: `${item.word} → 屬於${map[item.bucket]}（${item.exp}）` });
+          setFeedback(false, `<strong>應該丟進「${map[item.bucket]}」！</strong> ${item.exp}`);
+        }
+        hud('🗂️ 三隊分類快手', `${idx + 1} / ${total}`, ((idx + 1) / total) * 100);
+        const nb = document.getElementById('btn-next');
+        nb.textContent = idx === total - 1 ? '查看成績 🏆' : '下一張 →';
+        nb.classList.remove('hidden');
+        nextFn = () => { idx++; idx < total ? renderSortCard() : showResult('分類達人通關！', '形容詞・動詞・名詞再也不會搞混囉！', `${Math.round((correct / total) * 100)}%`, 30 + correct * 4); };
+      };
+      stage.querySelectorAll('.bucket-btn').forEach(btn => btn.addEventListener('click', () => pick(btn.dataset.b, btn)));
+      if (keyHandler) document.removeEventListener('keydown', keyHandler);
+      keyHandler = (e) => {
+        if (locked && e.key === 'Enter' && nextFn) { nextFn(); return; }
+        const map = { '1': 'adj', '2': 'verb', '3': 'noun' };
+        if (map[e.key]) {
+          const btn = stage.querySelector(`[data-b="${map[e.key]}"]`);
+          if (btn) pick(map[e.key], btn);
+        }
+      };
+      document.addEventListener('keydown', keyHandler);
+    }
+
+    // ============ 3. BUG FIXER ============
+    let bugList = [];
+    function startBugGame() { bugList = shuffle(BUG_QUESTIONS).slice(0, 8); total = bugList.length; renderBug(); }
+    function renderBug() {
+      hideFeedback();
+      const q = bugList[idx];
+      hud('🐛 文法排雷大作戰', `${idx + 1} / ${total}`, (idx / total) * 100);
+      const stage = document.getElementById('stage'); stage.innerHTML = '';
+      const wrap = document.createElement('div'); wrap.className = 'bug-stage';
+      wrap.innerHTML = `<div class="bug-prompt">第 1 步：點出這句話裡<strong>寫錯的那個字</strong>！</div>`;
+      const row = document.createElement('div'); row.className = 'bug-tokens';
+      const fixArea = document.createElement('div');
+      let foundBug = false, mistakeLogged = false;
+      q.tokens.forEach((tok, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'token-btn'; b.textContent = tok;
+        b.addEventListener('click', () => {
+          if (foundBug) return;
+          if (i === q.bugIndex) {
+            foundBug = true; sfxOk(); b.classList.add('found-bug');
+            Array.from(row.children).forEach(x => x.disabled = true);
+            fixArea.innerHTML = `<div class="bug-prompt" style="margin-bottom:10px;color:var(--primary);">抓到了！第 2 步：把 <strong>${tok}</strong> 改成什麼？</div>`;
+            const fgrid = document.createElement('div'); fgrid.className = 'fix-grid';
+            shuffle(q.fixes).forEach(opt => {
+              const fb = document.createElement('button'); fb.type = 'button'; fb.className = 'fix-opt'; fb.textContent = opt;
+              fb.addEventListener('click', () => {
+                Array.from(fgrid.children).forEach(x => x.disabled = true);
+                if (opt === q.correctFix) {
+                  sfxOk(); fb.classList.add('ok'); b.classList.remove('found-bug'); b.classList.add('fixed-ok');
+                  b.textContent = (opt === '(刪掉 like)' || opt === '(刪掉 of)') ? '✓' : opt;
+                  combo++; if (!mistakeLogged) correct++; score += 15 + (combo - 1) * 3;
+                  setFeedback(true, `<strong>太讚了！</strong> ${q.explain}`);
+                } else {
+                  sfxErr(); fb.classList.add('err'); combo = 0;
+                  if (!mistakeLogged) { mistakeLogged = true; missed.push({ label: q.tokens.join(' '), copy: `${q.tokens.join(' ')} → 改正：${q.correctFix}（${q.explain}）` }); }
+                  Array.from(fgrid.children).forEach(x => { if (x.textContent === q.correctFix) x.classList.add('ok'); });
+                  setFeedback(false, `<strong>正確修法：${q.correctFix}。</strong> ${q.explain}`);
+                }
+                hud('🐛 文法排雷大作戰', `${idx + 1} / ${total}`, ((idx + 1) / total) * 100);
+                const nb = document.getElementById('btn-next');
+                nb.textContent = idx === total - 1 ? '查看成績 🏆' : '下一題 →';
+                nb.classList.remove('hidden');
+                nextFn = () => { idx++; idx < total ? renderBug() : showResult('排雷任務完成！', '抓鬼能力大提升！', `${Math.round((correct / total) * 100)}%`, 30 + correct * 5); };
+              });
+              fgrid.appendChild(fb);
+            });
+            fixArea.appendChild(fgrid);
+          } else {
+            sfxErr(); combo = 0; b.classList.add('wrong-pick');
+            if (!mistakeLogged) { mistakeLogged = true; missed.push({ label: q.tokens.join(' '), copy: `${q.tokens.join(' ')} → 改正：${q.correctFix}（${q.explain}）` }); }
+            setTimeout(() => b.classList.remove('wrong-pick'), 420);
+          }
+        });
+        row.appendChild(b);
+      });
+      wrap.appendChild(row); wrap.appendChild(fixArea); stage.appendChild(wrap);
+    }
+
+    // ============ 4. SENTENCE SCRAMBLE ============
+    let scrList = [];
+    function startScrambleGame() { scrList = shuffle(SCRAMBLE_QUESTIONS).slice(0, 6); total = scrList.length; renderScramble(); }
+    function renderScramble() {
+      hideFeedback();
+      const q = scrList[idx];
+      hud('🧩 句子拼圖王', `${idx + 1} / ${total}`, (idx / total) * 100);
+      const stage = document.getElementById('stage'); stage.innerHTML = '';
+      const wrap = document.createElement('div'); wrap.className = 'scr-stage';
+      wrap.innerHTML = `<div class="scr-zh"><div style="font-size:.74rem;font-weight:800;color:var(--primary);margin-bottom:3px;">${q.tag}</div><div class="zh-text">${q.zh}</div></div>`;
+      const slot = document.createElement('div'); slot.className = 'scr-slot';
+      const bank = document.createElement('div'); bank.className = 'scr-bank';
+      const pool = shuffle(q.words.map((w, i) => ({ w, id: i })));
+      let placed = [], locked = false;
+      const controls = document.createElement('div'); controls.style.cssText = 'display:flex;justify-content:center;gap:10px;';
+      const clearBtn = document.createElement('button'); clearBtn.type = 'button'; clearBtn.className = 'btn btn-sm'; clearBtn.textContent = '重排';
+      const checkBtn = document.createElement('button'); checkBtn.type = 'button'; checkBtn.className = 'btn btn-primary'; checkBtn.textContent = '送出檢查';
+      function redraw() {
+        slot.innerHTML = '';
+        if (!placed.length) slot.innerHTML = '<span style="color:var(--muted);font-size:.86rem;">點選下方單字卡排成正確句子...</span>';
+        placed.forEach((p, pos) => {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'word-chip placed'; btn.textContent = p.w; btn.disabled = locked;
+          btn.addEventListener('click', () => { if (!locked) { placed.splice(pos, 1); redraw(); } }); slot.appendChild(btn);
+        });
+        bank.innerHTML = '';
+        pool.forEach(item => {
+          if (placed.some(p => p.id === item.id)) return;
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'word-chip'; btn.textContent = item.w; btn.disabled = locked;
+          btn.addEventListener('click', () => { if (!locked) { placed.push(item); redraw(); } }); bank.appendChild(btn);
+        });
+        checkBtn.disabled = locked || placed.length !== q.words.length;
+      }
+      clearBtn.addEventListener('click', () => { if (!locked) { placed = []; redraw(); } });
+      checkBtn.addEventListener('click', () => {
+        if (locked) return; locked = true;
+        const userAns = placed.map(p => p.w).join(' '), realAns = q.words.join(' ');
+        if (userAns === realAns) { sfxOk(); speak(realAns); slot.classList.add('ok'); combo++; correct++; score += 20 + (combo - 1) * 4; setFeedback(true, `<strong>完全正確！</strong> ${realAns}`); }
+        else { sfxErr(); speak(realAns); slot.classList.add('err'); combo = 0; missed.push({ label: q.zh, copy: `${q.zh} → ${realAns}` }); setFeedback(false, `<strong>正確句型：</strong>${realAns}`); }
+        hud('🧩 句子拼圖王', `${idx + 1} / ${total}`, ((idx + 1) / total) * 100);
+        const nb = document.getElementById('btn-next');
+        nb.textContent = idx === total - 1 ? '查看成績 🏆' : '下一題 →'; nb.classList.remove('hidden');
+        nextFn = () => { idx++; idx < total ? renderScramble() : showResult('拼句大師通關！', '句型結構已經記起來囉！', `${Math.round((correct / total) * 100)}%`, 35 + correct * 6); };
+        redraw();
+      });
+      controls.appendChild(clearBtn); controls.appendChild(checkBtn);
+      wrap.appendChild(slot); wrap.appendChild(bank); wrap.appendChild(controls); stage.appendChild(wrap);
+      redraw();
+    }
+
+    // ============ 5. WORDLE (單字密碼) ============
+    let wordleList = [];
+    function startWordle() {
+      const pool = getDeck().filter(w => /^[A-Za-z]{4,7}$/.test(w.en));
+      wordleList = shuffle(pool.length >= 3 ? pool : VOCAB_DECKS.l1.filter(w => /^[A-Za-z]{4,7}$/.test(w.en))).slice(0, 3);
+      total = wordleList.length;
+      renderWordle();
+    }
+    function renderWordle() {
+      hideFeedback();
+      const wordObj = wordleList[idx];
+      const secret = wordObj.en.toUpperCase();
+      const len = secret.length;
+      const maxRows = 6;
+      let guesses = [], cur = '', over = false;
+      const keyState = {};
+
+      hud('🟩 單字密碼 Wordle', `第 ${idx + 1} / ${total} 關`, (idx / total) * 100);
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `<div class="wordle-stage">
+        <div class="wordle-clue">提示：${wordObj.pos} ${wordObj.tw}（共 ${len} 個字母）</div>
+        <div class="w-grid" id="w-grid"></div>
+        <div class="kb" id="w-kb"></div>
+      </div>`;
+      const gridEl = stage.querySelector('#w-grid');
+      const kbEl = stage.querySelector('#w-kb');
+
+      function evalRow(g) {
+        const res = Array(len).fill('absent');
+        const remain = secret.split('');
+        for (let i = 0; i < len; i++) {
+          if (g[i] === secret[i]) { res[i] = 'exact'; remain[i] = null; }
+        }
+        for (let i = 0; i < len; i++) {
+          if (res[i] === 'exact') continue;
+          const j = remain.indexOf(g[i]);
+          if (j >= 0) { res[i] = 'present'; remain[j] = null; }
+        }
+        return res;
+      }
+
+      function draw() {
+        gridEl.innerHTML = '';
+        for (let r = 0; r < maxRows; r++) {
+          const rowDiv = document.createElement('div'); rowDiv.className = 'w-row';
+          const isSubmitted = r < guesses.length;
+          const isCurrent = r === guesses.length && !over;
+          const word = isSubmitted ? guesses[r].word : (isCurrent ? cur : '');
+          for (let c = 0; c < len; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'w-cell';
+            cell.textContent = word[c] || '';
+            if (isSubmitted) cell.classList.add(guesses[r].res[c]);
+            else if (word[c]) cell.classList.add('filled');
+            rowDiv.appendChild(cell);
+          }
+          gridEl.appendChild(rowDiv);
+        }
+        const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+        kbEl.innerHTML = '';
+        rows.forEach((letters, rIdx) => {
+          const kr = document.createElement('div'); kr.className = 'kb-row';
+          if (rIdx === 2) {
+            const ent = document.createElement('button'); ent.type = 'button'; ent.className = 'kb-key wide'; ent.textContent = '送出';
+            ent.addEventListener('click', submit); kr.appendChild(ent);
+          }
+          for (const ch of letters) {
+            const k = document.createElement('button'); k.type = 'button';
+            k.className = 'kb-key' + (keyState[ch] ? ' ' + keyState[ch] : '');
+            k.textContent = ch;
+            k.addEventListener('click', () => press(ch));
+            kr.appendChild(k);
+          }
+          if (rIdx === 2) {
+            const del = document.createElement('button'); del.type = 'button'; del.className = 'kb-key wide'; del.textContent = '←';
+            del.addEventListener('click', backspace); kr.appendChild(del);
+          }
+          kbEl.appendChild(kr);
+        });
+      }
+
+      function press(ch) { if (over || cur.length >= len) return; cur += ch; draw(); }
+      function backspace() { if (over || !cur.length) return; cur = cur.slice(0, -1); draw(); }
+      function submit() {
+        if (over || cur.length !== len) { toast(`請填滿 ${len} 個字母`); return; }
+        const res = evalRow(cur);
+        guesses.push({ word: cur, res });
+        const pri = { exact: 3, present: 2, absent: 1 };
+        for (let i = 0; i < len; i++) {
+          const ch = cur[i];
+          if (!keyState[ch] || pri[res[i]] > pri[keyState[ch]]) keyState[ch] = res[i];
+        }
+        const won = cur === secret;
+        cur = '';
+        if (won || guesses.length >= maxRows) {
+          over = true; speak(wordObj.en);
+          if (won) {
+            sfxOk(); correct++; combo++;
+            const pts = (maxRows - guesses.length + 1) * 15;
+            score += pts;
+            setFeedback(true, `<strong>🎉 第 ${guesses.length} 次破解成功！</strong> ${wordObj.en} ${wordObj.pos} ${wordObj.tw}（+${pts}）`);
+          } else {
+            sfxErr(); combo = 0;
+            missed.push({ label: `${wordObj.en} ${wordObj.tw}`, copy: `${wordObj.en} ${wordObj.pos} ${wordObj.tw}`.trim(), vocabObj: wordObj });
+            setFeedback(false, `<strong>答案是 ${wordObj.en}</strong>（${wordObj.pos} ${wordObj.tw}）`);
+          }
+          hud('🟩 單字密碼 Wordle', `第 ${idx + 1} / ${total} 關`, ((idx + 1) / total) * 100);
+          const nb = document.getElementById('btn-next');
+          nb.textContent = idx === total - 1 ? '查看成績 🏆' : '下一關 →';
+          nb.classList.remove('hidden');
+          nextFn = () => { idx++; idx < total ? renderWordle() : showResult('單字密碼通關！', `成功破解 ${correct} / ${total} 題`, `${Math.round((correct / total) * 100)}%`, 40 + correct * 15); };
+        } else {
+          beep(440, 0, .06);
+        }
+        draw();
+      }
+      if (keyHandler) document.removeEventListener('keydown', keyHandler);
+      keyHandler = (e) => {
+        if (over && e.key === 'Enter' && nextFn) { nextFn(); return; }
+        if (e.key === 'Enter') submit();
+        else if (e.key === 'Backspace') backspace();
+        else if (/^[a-zA-Z]$/.test(e.key)) press(e.key.toUpperCase());
+      };
+      document.addEventListener('keydown', keyHandler);
+      draw();
+    }
+
+    // ============ 6. SAVE THE ROCKET (Hangman-style) ============
+    let rocketList = [];
+    function startRocket() {
+      const pool = getDeck().filter(w => /^[A-Za-z]+$/.test(w.en) && w.en.length >= 3 && w.en.length <= 12);
+      rocketList = shuffle(pool).slice(0, 6);
+      total = rocketList.length;
+      renderRocket();
+    }
+    function renderRocket() {
+      hideFeedback();
+      const w = rocketList[idx];
+      const secret = w.en.toUpperCase();
+      let shieldsLeft = 6;
+      const guessed = new Set();
+      let over = false;
+      hud('🚀 猜字救火箭', `${idx + 1} / ${total}`, (idx / total) * 100);
+
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `<div class="rocket-stage">
+        <div class="rocket-sky">
+          <svg id="rkt-svg" class="rocket-svg" viewBox="0 0 80 100">
+            <path d="M40 6 C55 24 58 48 56 68 L24 68 C22 48 25 24 40 6 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+            <circle cx="40" cy="36" r="9" fill="#38bdf8" stroke="#1f5f73" stroke-width="2.5"/>
+            <path d="M24 52 L10 70 L24 66 Z" fill="#ef4444"/>
+            <path d="M56 52 L70 70 L56 66 Z" fill="#ef4444"/>
+            <path id="rkt-flame" d="M32 68 Q40 94 48 68 Z" fill="#f59e0b"/>
+          </svg>
+          <div>
+            <div style="font-size:.82rem;opacity:.85;">中文提示</div>
+            <div style="font-size:1.55rem;font-weight:900;margin:2px 0;">${w.pos} ${w.tw}</div>
+            <div id="rkt-shields" style="font-size:.86rem;font-weight:700;color:#fcd34d;">🛡️ 防護罩：6 / 6</div>
+          </div>
+        </div>
+        <div id="rkt-word" class="rocket-word"></div>
+        <div id="rkt-kb" class="kb"></div>
+      </div>`;
+      const wordEl = stage.querySelector('#rkt-word');
+      const kbEl = stage.querySelector('#rkt-kb');
+      const shEl = stage.querySelector('#rkt-shields');
+
+      function draw() {
+        wordEl.textContent = secret.split('').map(c => guessed.has(c) || over ? c : '_').join(' ');
+        shEl.textContent = `🛡️ 防護罩：${shieldsLeft} / 6`;
+        const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+        kbEl.innerHTML = '';
+        rows.forEach(letters => {
+          const kr = document.createElement('div'); kr.className = 'kb-row';
+          for (const ch of letters) {
+            const k = document.createElement('button'); k.type = 'button'; k.className = 'kb-key';
+            k.textContent = ch;
+            if (guessed.has(ch)) {
+              k.disabled = true;
+              k.classList.add(secret.includes(ch) ? 'exact' : 'absent');
+            } else {
+              k.disabled = over;
+              k.addEventListener('click', () => guess(ch));
+            }
+            kr.appendChild(k);
+          }
+          kbEl.appendChild(kr);
+        });
+      }
+
+      function guess(ch) {
+        if (over || guessed.has(ch)) return;
+        guessed.add(ch);
+        if (secret.includes(ch)) { sfxOk(); }
+        else { sfxErr(); shieldsLeft--; }
+        const won = secret.split('').every(c => guessed.has(c));
+        if (won || shieldsLeft <= 0) {
+          over = true; speak(w.en);
+          if (won) {
+            stage.querySelector('#rkt-svg').classList.add('launch');
+            combo++; correct++; score += 10 + shieldsLeft * 3;
+            setFeedback(true, `<strong>🚀 發射成功！</strong> ${w.en} ${w.pos} ${w.tw}`);
+          } else {
+            combo = 0;
+            missed.push({ label: `${w.en} ${w.tw}`, copy: `${w.en} ${w.pos} ${w.tw}`.trim(), vocabObj: w });
+            setFeedback(false, `<strong>防護罩耗盡！答案是 ${w.en}</strong>（${w.pos} ${w.tw}）`);
+          }
+          hud('🚀 猜字救火箭', `${idx + 1} / ${total}`, ((idx + 1) / total) * 100);
+          const nb = document.getElementById('btn-next');
+          nb.textContent = idx === total - 1 ? '查看成績 🏆' : '下一台 →';
+          nb.classList.remove('hidden');
+          nextFn = () => { idx++; idx < total ? renderRocket() : showResult('火箭任務完成！', `成功發射 ${correct} / ${total} 台火箭`, `${Math.round((correct / total) * 100)}%`, 30 + correct * 6); };
+        }
+        draw();
+      }
+      if (keyHandler) document.removeEventListener('keydown', keyHandler);
+      keyHandler = (e) => {
+        if (over && e.key === 'Enter' && nextFn) { nextFn(); return; }
+        if (/^[a-zA-Z]$/.test(e.key)) guess(e.key.toUpperCase());
+      };
+      document.addEventListener('keydown', keyHandler);
+      draw();
+    }
+
+    // ============ 7. FALLING WORD CATCH ============
+    function startCatch() {
+      const deck = getDeck(), rounds = 10;
+      total = rounds; idx = 0; hearts = 3;
+      const stage = document.getElementById('stage');
+      stage.innerHTML = `<div class="catch-arena" id="catch-arena"><div class="catch-target-bar"><span style="font-size:.76rem;font-weight:800;color:var(--muted);">搶接中文意思：</span><span class="zh" id="catch-zh"></span></div></div>`;
+      const arena = stage.querySelector('#catch-arena');
+      const zhEl = stage.querySelector('#catch-zh');
+      const targets = shuffle(deck).slice(0, rounds);
+      let drops = [], lastTs = 0;
+      catchActive = true;
+
+      function spawn() {
+        drops.forEach(d => d.el.remove()); drops = [];
+        if (idx >= targets.length || hearts <= 0) {
+          catchActive = false;
+          showResult(hearts > 0 ? '流星打靶通關！' : '愛心用完囉！', `字庫共 ${deck.length} 字`, `${Math.round((correct / Math.max(1, idx)) * 100)}%`, 25 + correct * 5);
+          return;
+        }
+        const ans = targets[idx];
+        zhEl.textContent = `${ans.pos} ${ans.tw}`;
+        hud('🎯 單字流星打靶', `${idx + 1} / ${total}`, (idx / total) * 100, { hearts: true });
+        const items = shuffle([ans, ...shuffle(deck.filter(w => w.en.toLowerCase() !== ans.en.toLowerCase())).slice(0, 3)]);
+        [14, 38, 62, 86].forEach((lane, i) => {
+          const w = items[i];
+          const el = document.createElement('button'); el.type = 'button'; el.className = 'fall-tile';
+          el.textContent = w.en; el.style.left = `${lane}%`;
+          const y = -20 - i * 26; el.style.top = `${y}px`;
+          el.addEventListener('click', () => {
+            if (!catchActive) return;
+            if (w.en.toLowerCase() === ans.en.toLowerCase()) {
+              sfxOk(); speak(ans.en); el.classList.add('hit');
+              combo++; correct++; score += 10 + (combo - 1) * 3; idx++; drops = [];
+              setTimeout(spawn, 260);
+            } else {
+              sfxErr(); el.classList.add('bad'); combo = 0; hearts--;
+              if (!missed.some(m => m.copy.startsWith(ans.en + ' '))) missed.push({ label: `${ans.en} ${ans.tw}`, copy: `${ans.en} ${ans.pos} ${ans.tw}`.trim(), vocabObj: ans });
+              hud('🎯 單字流星打靶', `${idx + 1} / ${total}`, (idx / total) * 100, { hearts: true });
+              if (hearts <= 0) { catchActive = false; setTimeout(() => showResult('愛心用完了！', '這些字再看兩遍就會囉～', `${Math.round((correct / Math.max(1, idx + 1)) * 100)}%`, 20 + correct * 4), 240); }
+            }
+          });
+          arena.appendChild(el);
+          drops.push({ el, y, speed: 34 + idx * 2.5 + Math.random() * 9, isAns: w.en.toLowerCase() === ans.en.toLowerCase(), word: ans });
+        });
+      }
+      function tick(ts) {
+        if (!catchActive) return;
+        const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0; lastTs = ts;
+        for (const d of drops) {
+          d.y += d.speed * dt; d.el.style.top = `${d.y}px`;
+          if (d.isAns && d.y > 265) {
+            sfxErr(); combo = 0; hearts--;
+            missed.push({ label: `${d.word.en} ${d.word.tw}`, copy: `${d.word.en} ${d.word.pos} ${d.word.tw}`.trim(), vocabObj: d.word });
+            idx++; spawn(); break;
+          }
+        }
+        catchRaf = requestAnimationFrame(tick);
+      }
+      spawn(); catchRaf = requestAnimationFrame(tick);
+    }
+
+    // ============ 8. MEMORY MATCH ============
+    function startMemory() {
+      const pairs = window.innerWidth >= 560 ? 8 : 6;
+      const chosen = shuffle(getDeck()).slice(0, pairs);
+      let tiles = [];
+      chosen.forEach((w, i) => {
+        tiles.push({ pairId: i, text: w.en, isEn: true, word: w });
+        tiles.push({ pairId: i, text: w.tw, isEn: false, word: w });
+      });
+      tiles = shuffle(tiles);
+      let open = [], matched = 0, tries = 0, busy = false;
+      hud('🃏 翻牌記憶大戰', `配對 0 / ${pairs} ・ 0 步`, 0);
+      const stage = document.getElementById('stage'); stage.innerHTML = '';
+      const board = document.createElement('div'); board.className = 'mem-board';
+      tiles.forEach(t => {
+        const card = document.createElement('button'); card.type = 'button'; card.className = 'mem-card'; card.textContent = '?';
+        card.addEventListener('click', () => {
+          if (busy || card.classList.contains('matched') || card.classList.contains('face')) return;
+          card.classList.add('face'); if (!t.isEn) card.classList.add('zh'); card.textContent = t.text;
+          if (t.isEn) speak(t.word.en);
+          open.push({ card, t });
+          if (open.length === 2) {
+            tries++; busy = true; const [a, b] = open; open = [];
+            if (a.t.pairId === b.t.pairId) {
+              sfxOk();
+              setTimeout(() => {
+                a.card.classList.add('matched'); b.card.classList.add('matched');
+                matched++; score += 15;
+                hud('🃏 翻牌記憶大戰', `配對 ${matched} / ${pairs} ・ ${tries} 步`, (matched / pairs) * 100);
+                busy = false;
+                if (matched === pairs) setTimeout(() => showResult('全部配對成功！', `共翻了 ${tries} 步完成 ${pairs} 組單字！`, `${tries} 步`, 40, '本次分數', true, tries), 280);
+              }, 250);
+            } else {
+              sfxErr();
+              setTimeout(() => {
+                [a, b].forEach(x => { x.card.classList.remove('face', 'zh'); x.card.textContent = '?'; });
+                hud('🃏 翻牌記憶大戰', `配對 ${matched} / ${pairs} ・ ${tries} 步`, (matched / pairs) * 100);
+                busy = false;
+              }, 680);
+            }
+          }
+        });
+        board.appendChild(card);
+      });
+      stage.appendChild(board);
+    }
+
+    function applyUrlHash() {
+      const hash = window.location.hash.replace(/^#/, '');
+      if (!hash) return;
+      const params = new URLSearchParams(hash);
+      const tab = params.get('tab');
+      if (tab === 'grammar' || tab === 'vocab') {
+        const tbtn = document.querySelector(`#cat-tabs .cat-tab[data-cat="${tab}"]`);
+        if (tbtn) tbtn.click();
+      }
+      const deck = params.get('deck');
+      if (deck) {
+        const dbtn = document.querySelector(`#deck-row .deck-btn[data-deck="${deck}"]`);
+        if (dbtn && !dbtn.classList.contains('hidden')) dbtn.click();
+      }
+      const game = params.get('game');
+      if (game && ['gold', 'sort', 'bug', 'scramble', 'wordle', 'rocket', 'catch', 'memory'].includes(game)) {
+        launchGame(game);
+      }
+    }
+
+    syncSharedMistakeDeckBtn();
+    renderStats();
+    applyUrlHash();
+  </script>
+</body>
+</html>
