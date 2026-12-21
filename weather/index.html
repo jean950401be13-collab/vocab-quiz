@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國中英文：天氣文法大作戰</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f4f7f8;
+      --card: #ffffff;
+      --foreground: #182630;
+      --muted-foreground: #5a6d79;
+      --border: #dce5ea;
+      --card-border: #e3ecef;
+      --primary: #1f5f73;
+      --primary-foreground: #ffffff;
+      --success: #2d7a67;
+      --warning: #c27820;
+      --error: #b84a43;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+  </style>
+  <style>
+    /* Weather Animations */
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes float-x {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+    @keyframes float-y {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes rain-fall {
+      0% { transform: translate(0, -10px); opacity: 0; }
+      20% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { transform: translate(-18px, 110px); opacity: 0; }
+    }
+    @keyframes snow-fall {
+      0% { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      50% { transform: translate(12px, 55px) rotate(180deg); opacity: 0.95; }
+      100% { transform: translate(-8px, 115px) rotate(360deg); opacity: 0; }
+    }
+    @keyframes wind-blow {
+      0% { stroke-dashoffset: 120; opacity: 0; }
+      25% { opacity: 0.95; }
+      75% { opacity: 0.95; }
+      100% { stroke-dashoffset: -120; opacity: 0; }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { transform: scale(1); opacity: 0.35; }
+      50% { transform: scale(1.16); opacity: 0.65; }
+    }
+    @keyframes pop-in {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-spin-slow { animation: spin-slow 18s linear infinite; transform-origin: center; }
+    .anim-float-x { animation: float-x 5s ease-in-out infinite; }
+    .anim-float-y { animation: float-y 3s ease-in-out infinite; }
+    .anim-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; transform-origin: center; }
+    .anim-rain { animation: rain-fall 1.1s linear infinite; }
+    .anim-snow { animation: snow-fall 3.2s linear infinite; }
+    .anim-wind { stroke-dasharray: 70 60; animation: wind-blow 1.8s linear infinite; }
+    .anim-pop { animation: pop-in 0.25s ease-out forwards; }
+
+    /* Print styling for Handout */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      #panel-handout { display: block !important; }
+      .print-card {
+        border: 1px solid #d1d5db !important;
+        background: #ffffff !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="no-print max-w-5xl mx-auto px-4 pt-3 flex items-center gap-2 text-xs font-semibold">
+    <a href="../" class="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--primary)] hover:bg-[#e9f2f5] transition">← 單字測驗</a>
+    <a href="../arcade/" class="px-2.5 py-1 rounded-lg bg-[#e8f4f0] border border-[#b7dccf] text-[#236352] hover:bg-[#d8ede6] transition">🎮 英語遊戲遊樂場</a>
+  </div>
+  <div class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="no-print flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-base font-bold">☀️</span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">國中英文：天氣文法大作戰</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          動畫實驗室 × 四格避雷漫畫 × 段考精華講義 × 隨堂闖關
+        </p>
+      </div>
+      <!-- Tabs -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 sm:pb-0" role="tablist">
+        <button data-tab="lab" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]">
+          🎬 動畫教室
+        </button>
+        <button data-tab="comic" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+          📖 四格漫畫
+        </button>
+        <button data-tab="handout" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+          📝 重點講義
+        </button>
+        <button data-tab="quiz" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">
+          🎮 隨堂闖關
+        </button>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         TAB 1: 動畫互動教室
+         ========================================================= -->
+    <section id="panel-lab" class="tab-panel space-y-5 anim-pop">
+      <!-- Top Row: Question Formula Switcher -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">STEP 1</span>
+            <h2 class="text-sm sm:text-base font-bold">怎麼問天氣？（只有這兩種問法！）</h2>
+          </div>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button id="q-how-btn" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]">How 問法</button>
+            <button id="q-what-btn" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition text-[var(--muted-foreground)]">What ... like 問法</button>
+          </div>
+        </div>
+
+        <div id="question-display" class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-base sm:text-lg font-bold tracking-wide" id="question-sentence">
+            <span class="text-[var(--primary)] underline decoration-2 underline-offset-4">How</span>
+            <span id="q-be">is</span> the weather in Taipei
+            <span id="q-time" class="text-[var(--muted-foreground)]">today</span>?
+          </div>
+          <div id="question-tip" class="text-xs px-2.5 py-1.5 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            💡 口訣：<strong class="text-[var(--foreground)]">How 不帶 like</strong>（千萬別寫 How is the weather like!）
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Lab Grid: Weather Stage + 3 Grammar Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Interactive Animated Stage -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">STEP 2</span>
+                <h2 class="text-sm sm:text-base font-bold">切換天氣與時間</h2>
+              </div>
+              <span id="stage-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">下雨天</span>
+            </div>
+
+            <!-- Weather Buttons -->
+            <div class="grid grid-cols-5 gap-1.5">
+              <button data-weather="sunny" class="weather-btn flex flex-col items-center py-2 px-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer transition">
+                <span class="text-lg">☀️</span><span>晴天</span>
+              </button>
+              <button data-weather="cloudy" class="weather-btn flex flex-col items-center py-2 px-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer transition">
+                <span class="text-lg">☁️</span><span>多雲</span>
+              </button>
+              <button data-weather="windy" class="weather-btn flex flex-col items-center py-2 px-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer transition">
+                <span class="text-lg">💨</span><span>大風</span>
+              </button>
+              <button data-weather="rainy" class="weather-btn flex flex-col items-center py-2 px-1 rounded-lg border-2 border-[var(--primary)] bg-[var(--primary)]/10 text-xs font-semibold cursor-pointer transition">
+                <span class="text-lg">🌧️</span><span>下雨</span>
+              </button>
+              <button data-weather="snowy" class="weather-btn flex flex-col items-center py-2 px-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer transition">
+                <span class="text-lg">❄️</span><span>下雪</span>
+              </button>
+            </div>
+
+            <!-- Tense Buttons -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button data-tense="now" class="tense-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer border-2 border-[var(--primary)] bg-[var(--primary)]/10 transition">
+                ⏱️ 現在 / 正在
+              </button>
+              <button data-tense="often" class="tense-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] bg-[var(--background)] transition">
+                🔁 常常 (習慣)
+              </button>
+              <button data-tense="past" class="tense-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] bg-[var(--background)] transition">
+                ⏪ 昨天 (過去)
+              </button>
+            </div>
+          </div>
+
+          <!-- Animated SVG Weather Window -->
+          <div id="weather-stage" class="relative w-full h-52 rounded-xl overflow-hidden border border-[var(--border)] flex items-center justify-center transition-colors duration-500">
+            <svg id="weather-svg" viewBox="0 0 360 200" class="w-full h-full" aria-label="動態天氣畫面"></svg>
+          </div>
+
+          <!-- Word Morph Helper -->
+          <div id="word-morph" class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[var(--muted-foreground)]">單字變身：</span>
+              <span id="morph-text" class="font-bold text-sm">rain (名詞/動詞) ＋ y ➔ rainy (形容詞)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 3 Grammar Teams -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-sm sm:text-base font-bold">回答天氣的「三大戰隊」（看詞性決定句型！）</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">跟著左邊按鈕即時變身 ✨</span>
+          </div>
+
+          <!-- Team 1: Adjective -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-sky-500/15 text-sky-500 border border-sky-500/30">① 形容詞隊 (adj.)</span>
+                <span class="text-xs text-[var(--muted-foreground)]">最萬用！所有天氣都能用</span>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">It + be + adj.</span>
+            </div>
+            <div id="sent-adj" class="text-base sm:text-lg font-bold bg-[var(--background)] border border-[var(--border)] rounded-lg px-3.5 py-2.5">
+              It is <span class="text-sky-500">rainy</span> today.
+            </div>
+            <p id="note-adj" class="text-xs text-[var(--muted-foreground)]">
+              ✅ 看到 <code class="px-1 py-0.5 rounded bg-[var(--background)]">is / was</code>（be動詞），後面就放「-y 結尾的形容詞」！
+            </p>
+          </div>
+
+          <!-- Team 2: Verb -->
+          <div id="card-verb" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">② 動詞隊 (V.)</span>
+                <span class="text-xs text-[var(--muted-foreground)]">限定只有「下雨 rain / 下雪 snow」</span>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">It + V. (+ a lot)</span>
+            </div>
+            <div id="sent-verb" class="text-base sm:text-lg font-bold bg-[var(--background)] border border-[var(--border)] rounded-lg px-3.5 py-2.5">
+              It <span class="text-emerald-500">is raining</span> (heavily) now.
+            </div>
+            <p id="note-verb" class="text-xs text-[var(--muted-foreground)]">
+              ✅ 「正在下雨」用現在進行式 <code class="px-1 py-0.5 rounded bg-[var(--background)]">is raining</code>，千萬不能寫 <span class="line-through text-[var(--error)]">It is rain.</span>！
+            </p>
+          </div>
+
+          <!-- Team 3: Noun -->
+          <div id="card-noun" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2 transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-xs font-bold bg-amber-500/15 text-amber-500 border border-amber-500/30">③ 名詞隊 (N.)</span>
+                <span class="text-xs text-[var(--muted-foreground)]">用「人 / 地方 have」或「There is」</span>
+              </div>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">We have / There is + N.</span>
+            </div>
+            <div id="sent-noun" class="text-sm sm:text-base font-bold bg-[var(--background)] border border-[var(--border)] rounded-lg px-3.5 py-2.5 space-y-1">
+              <div>We <span class="text-amber-500">have a lot of rain</span> today.</div>
+              <div>There <span class="text-amber-500">is a lot of rain</span> today.</div>
+            </div>
+            <p id="note-noun" class="text-xs text-[var(--muted-foreground)]">
+              🔒 <code class="px-1 py-0.5 rounded bg-[var(--background)]">rain / snow</code> 是<strong>不可數名詞</strong>，永遠不加 s，配 <code class="px-1 py-0.5 rounded bg-[var(--background)]">There is</code>！主詞不能用 <span class="line-through text-[var(--error)]">It has</span>！
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 四格避雷小漫畫
+         ========================================================= -->
+    <section id="panel-comic" class="tab-panel hidden space-y-4 anim-pop">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">📖 天氣精靈的「段考抓鬼四格漫畫」</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">阿明每次考天氣文法都踩雷！點每格下方的「🔍 點我看精靈吐槽」來破案吧！</p>
+        </div>
+        <button id="reveal-all-comics" class="self-start sm:self-auto px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] cursor-pointer transition">
+          一次展開全部解答
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Panel 1 -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--background)]/60">
+            <span class="text-xs font-bold text-[var(--primary)]">第 1 格：How 和 like 的世紀大戰</span>
+            <span class="text-xs text-[var(--muted-foreground)]">必考地雷 #1</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <!-- Comic SVG Illustration 1 -->
+            <svg viewBox="0 0 360 155" class="w-full h-40 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <!-- Boy A-Ming -->
+              <circle cx="70" cy="72" r="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              <path d="M46 66 Q70 38 94 66" fill="#374151"/>
+              <circle cx="62" cy="74" r="2.5" fill="#1f2937"/>
+              <circle cx="78" cy="74" r="2.5" fill="#1f2937"/>
+              <path d="M64 84 Q70 89 76 84" stroke="#1f2937" stroke-width="2" fill="none"/>
+              <rect x="52" y="98" width="36" height="36" rx="10" fill="#3b82f6"/>
+              <text x="70" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">阿明</text>
+              <!-- Speech Bubble Wrong -->
+              <rect x="110" y="16" width="235" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <polygon points="110,48 97,58 114,58" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <text x="227" y="38" text-anchor="middle" font-size="13" fill="#991b1b" font-weight="bold">"How is the weather like?"</text>
+              <text x="227" y="56" text-anchor="middle" font-size="12" fill="#dc2626">（這樣問很像外國人吧！😎）</text>
+              <!-- Weather Spirit Alarm -->
+              <circle cx="290" cy="112" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="290" y="117" text-anchor="middle" font-size="18">☁️</text>
+              <text x="210" y="114" text-anchor="middle" font-size="14" fill="#ef4444" font-weight="bold">🚨 嗶嗶！出局！</text>
+              <text x="290" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">天氣精靈</text>
+            </svg>
+
+            <button class="comic-toggle w-full py-2 rounded-lg text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 hover:bg-[var(--primary)]/20 cursor-pointer transition" data-target="comic-ans-1">
+              🔍 點我看精靈吐槽與正解
+            </button>
+            <div id="comic-ans-1" class="comic-answer hidden rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+              <p class="font-bold text-[var(--success)]">✅ 精靈正解：</p>
+              <p><strong>How</strong> 和 <strong>like</strong> 是死對頭，絕對不能同時出現！</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+                <li><strong class="text-[var(--foreground)]">How</strong> is the weather?（不加 like）</li>
+                <li><strong class="text-[var(--foreground)]">What</strong> is the weather <strong class="text-[var(--foreground)]">like</strong>?（一定要加 like）</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 2 -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--background)]/60">
+            <span class="text-xs font-bold text-[var(--primary)]">第 2 格：It is rain?! 詞性大崩壞</span>
+            <span class="text-xs text-[var(--muted-foreground)]">必考地雷 #2</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <svg viewBox="0 0 360 155" class="w-full h-40 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <!-- Raindrops -->
+              <line x1="30" y1="15" x2="22" y2="35" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="55" y1="10" x2="47" y2="30" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Boy -->
+              <circle cx="70" cy="72" r="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              <path d="M46 66 Q70 38 94 66" fill="#374151"/>
+              <circle cx="62" cy="74" r="2.5" fill="#1f2937"/>
+              <circle cx="78" cy="74" r="2.5" fill="#1f2937"/>
+              <circle cx="70" cy="85" r="3" fill="#1f2937"/>
+              <rect x="52" y="98" width="36" height="36" rx="10" fill="#3b82f6"/>
+              <text x="70" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">阿明</text>
+              <!-- Speech Bubble -->
+              <rect x="110" y="16" width="235" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <text x="227" y="38" text-anchor="middle" font-size="14" fill="#991b1b" font-weight="bold">"Look! It is rain!"</text>
+              <text x="227" y="56" text-anchor="middle" font-size="12" fill="#dc2626">（外面在下雨，is + rain 很合理啊？）</text>
+              <!-- Spirit -->
+              <circle cx="290" cy="112" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="290" y="117" text-anchor="middle" font-size="18">🌧️</text>
+              <text x="202" y="114" text-anchor="middle" font-size="13" fill="#ef4444" font-weight="bold">⚡ be動詞後面不接原形動詞！</text>
+              <text x="290" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">天氣精靈</text>
+            </svg>
+
+            <button class="comic-toggle w-full py-2 rounded-lg text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 hover:bg-[var(--primary)]/20 cursor-pointer transition" data-target="comic-ans-2">
+              🔍 點我看精靈吐槽與正解
+            </button>
+            <div id="comic-ans-2" class="comic-answer hidden rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+              <p class="font-bold text-[var(--success)]">✅ 精靈正解：</p>
+              <p><code>rain</code> 是動詞/名詞，<strong>不是形容詞</strong>！看到 <code>It is</code> 只能這樣改：</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+                <li>變形容詞：It is <strong class="text-[var(--foreground)]">rainy</strong>.（今天多雨）</li>
+                <li>變進行式：It is <strong class="text-[var(--foreground)]">raining</strong>.（正在下雨）</li>
+                <li>拿掉 is：It <strong class="text-[var(--foreground)]">rains</strong> a lot.（這裡常下雨）</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 3 -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--background)]/60">
+            <span class="text-xs font-bold text-[var(--primary)]">第 3 格：It 沒有口袋裝雨水！</span>
+            <span class="text-xs text-[var(--muted-foreground)]">必考地雷 #3</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <svg viewBox="0 0 360 155" class="w-full h-40 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <!-- Boy -->
+              <circle cx="70" cy="72" r="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              <path d="M46 66 Q70 38 94 66" fill="#374151"/>
+              <circle cx="62" cy="74" r="2.5" fill="#1f2937"/>
+              <circle cx="78" cy="74" r="2.5" fill="#1f2937"/>
+              <path d="M64 85 Q70 81 76 85" stroke="#1f2937" stroke-width="2" fill="none"/>
+              <rect x="52" y="98" width="36" height="36" rx="10" fill="#3b82f6"/>
+              <text x="70" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">阿明</text>
+              <!-- Speech Bubble -->
+              <rect x="110" y="16" width="235" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <text x="227" y="38" text-anchor="middle" font-size="13" fill="#991b1b" font-weight="bold">"It has a lot of rain here."</text>
+              <text x="227" y="56" text-anchor="middle" font-size="12" fill="#dc2626">（這裡有很多雨 → It has 錯在哪？）</text>
+              <!-- Spirit -->
+              <circle cx="290" cy="112" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="290" y="117" text-anchor="middle" font-size="18">🎒</text>
+              <text x="195" y="114" text-anchor="middle" font-size="13" fill="#ef4444" font-weight="bold">🚫 It 不能「擁有」雨水啦！</text>
+              <text x="290" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">天氣精靈</text>
+            </svg>
+
+            <button class="comic-toggle w-full py-2 rounded-lg text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 hover:bg-[var(--primary)]/20 cursor-pointer transition" data-target="comic-ans-3">
+              🔍 點我看精靈吐槽與正解
+            </button>
+            <div id="comic-ans-3" class="comic-answer hidden rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+              <p class="font-bold text-[var(--success)]">✅ 精靈正解：</p>
+              <p>要說「有很多雨（名詞）」，主詞必須是<strong>人 / 地點</strong>，或是用 <strong>There is</strong>：</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+                <li><strong class="text-[var(--foreground)]">We have</strong> a lot of rain here.</li>
+                <li><strong class="text-[var(--foreground)]">Taipei has</strong> a lot of rain.</li>
+                <li><strong class="text-[var(--foreground)]">There is</strong> a lot of rain here.（不可數用 is！）</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel 4 -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden flex flex-col">
+          <div class="px-4 py-2.5 border-b border-[var(--border)] flex items-center justify-between bg-[var(--background)]/60">
+            <span class="text-xs font-bold text-[var(--primary)]">第 4 格：a lot 跟 a lot of 差一個字差超多！</span>
+            <span class="text-xs text-[var(--muted-foreground)]">必考地雷 #4</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <svg viewBox="0 0 360 155" class="w-full h-40 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <!-- Boy -->
+              <circle cx="70" cy="72" r="24" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              <path d="M46 66 Q70 38 94 66" fill="#374151"/>
+              <circle cx="62" cy="74" r="2.5" fill="#1f2937"/>
+              <circle cx="78" cy="74" r="2.5" fill="#1f2937"/>
+              <path d="M64 84 Q70 89 76 84" stroke="#1f2937" stroke-width="2" fill="none"/>
+              <rect x="52" y="98" width="36" height="36" rx="10" fill="#3b82f6"/>
+              <text x="70" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">阿明</text>
+              <!-- Speech Bubble -->
+              <rect x="110" y="16" width="235" height="52" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>
+              <text x="227" y="38" text-anchor="middle" font-size="13" fill="#991b1b" font-weight="bold">"It snows a lot of in winter."</text>
+              <text x="227" y="56" text-anchor="middle" font-size="12" fill="#dc2626">（a lot of 不是「很多」的意思嗎？）</text>
+              <!-- Spirit -->
+              <circle cx="290" cy="112" r="22" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+              <text x="290" y="117" text-anchor="middle" font-size="18">🤝</text>
+              <text x="195" y="114" text-anchor="middle" font-size="13" fill="#ef4444" font-weight="bold">✋ of 的手空空的！後面沒名詞！</text>
+              <text x="290" y="147" text-anchor="middle" font-size="12" fill="currentColor" font-weight="bold">天氣精靈</text>
+            </svg>
+
+            <button class="comic-toggle w-full py-2 rounded-lg text-xs font-bold bg-[var(--primary)]/10 text-[var(--primary)] border border-[var(--primary)]/30 hover:bg-[var(--primary)]/20 cursor-pointer transition" data-target="comic-ans-4">
+              🔍 點我看精靈吐槽與正解
+            </button>
+            <div id="comic-ans-4" class="comic-answer hidden rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 text-xs space-y-1.5">
+              <p class="font-bold text-[var(--success)]">✅ 精靈正解（牽手記憶法）：</p>
+              <ul class="list-disc pl-4 space-y-0.5 text-[var(--muted-foreground)]">
+                <li><strong>a lot of + 名詞</strong>（<code>of</code> 像伸出一隻手，一定要牽著名詞）：We have <strong class="text-[var(--foreground)]">a lot of snow</strong>.</li>
+                <li><strong>動詞 + a lot</strong>（後面沒有名詞，不用伸手）：It snows <strong class="text-[var(--foreground)]">a lot</strong> in winter.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: 段考精華講義 (Print-Friendly)
+         ========================================================= -->
+    <section id="panel-handout" class="tab-panel hidden space-y-4 anim-pop">
+      <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold">📝 國中英文「天氣文法」考前精華講義</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">可直接帶著弟弟劃重點，或按右邊按鈕印成紙本講義 / 存成 PDF！</p>
+        </div>
+        <button onclick="window.print()" class="self-start sm:self-auto px-3.5 py-2 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">
+          🖨️ 列印 / 存成 PDF 講義
+        </button>
+      </div>
+
+      <!-- Handout Card 1: Asking -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm sm:text-base font-bold border-b border-[var(--border)] pb-2">一、問天氣的兩大黃金公式</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">時態</th>
+                <th class="py-2 pr-3">How 句型（❌ 不加 like）</th>
+                <th class="py-2">What 句型（✅ 必加 like）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">現在</td>
+                <td class="py-2 pr-3 font-mono"><strong>How</strong> is the weather today?</td>
+                <td class="py-2 font-mono"><strong>What</strong> is the weather <strong>like</strong> today?</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">過去</td>
+                <td class="py-2 pr-3 font-mono"><strong>How</strong> was the weather yesterday?</td>
+                <td class="py-2 font-mono"><strong>What</strong> was the weather <strong>like</strong> yesterday?</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">未來</td>
+                <td class="py-2 pr-3 font-mono"><strong>How</strong> will the weather be tomorrow?</td>
+                <td class="py-2 font-mono"><strong>What</strong> will the weather be <strong>like</strong> tomorrow?</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Handout Card 2: Word Transformation -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm sm:text-base font-bold border-b border-[var(--border)] pb-2">二、天氣單字變身表（名詞 ➔ 形容詞 + y）</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center text-xs">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">☀️</div>
+            <div class="font-mono mt-1">sun ➔ <strong class="text-[var(--error)]">sunny</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">重複字尾 n!</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">☁️</div>
+            <div class="font-mono mt-1">cloud ➔ <strong>cloudy</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">多雲的</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">💨</div>
+            <div class="font-mono mt-1">wind ➔ <strong>windy</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">風大的</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">🌧️</div>
+            <div class="font-mono mt-1">rain ➔ <strong>rainy</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">多雨的</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">❄️</div>
+            <div class="font-mono mt-1">snow ➔ <strong>snowy</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">下雪的</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-base">🌫️</div>
+            <div class="font-mono mt-1">fog ➔ <strong class="text-[var(--error)]">foggy</strong></div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">重複字尾 g!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Handout Card 3: Three Ways to Say Rain/Snow -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm sm:text-base font-bold border-b border-[var(--border)] pb-2">三、段考最愛考：同一句話的「三種改寫」</h3>
+        <p class="text-xs text-[var(--muted-foreground)]">例句：「台北冬天常常下雨。」（rain / snow 同時擁有形容詞、動詞、名詞三種玩法！）</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3">詞性</th>
+                <th class="py-2 pr-3">主詞 + 動詞公式</th>
+                <th class="py-2 pr-3">英文例句</th>
+                <th class="py-2">關鍵修飾詞</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-bold text-sky-500">形容詞</td>
+                <td class="py-2 pr-3 font-mono">It + is + adj.</td>
+                <td class="py-2 pr-3 font-mono">It is <strong>rainy</strong> in Taipei in winter.</td>
+                <td class="py-2">直接用 <code>rainy / snowy</code></td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-bold text-emerald-500">動詞</td>
+                <td class="py-2 pr-3 font-mono">It + V.(s)</td>
+                <td class="py-2 pr-3 font-mono">It <strong>rains a lot</strong> in Taipei in winter.</td>
+                <td class="py-2">配副詞：<code>a lot</code> / <code>heavily</code> / <code>hard</code></td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-bold text-amber-500">名詞</td>
+                <td class="py-2 pr-3 font-mono">We have / There is + N.</td>
+                <td class="py-2 pr-3 font-mono"><strong>We have</strong> / <strong>There is</strong> a lot of <strong>rain</strong> in Taipei in winter.</td>
+                <td class="py-2">配形容詞：<code>a lot of</code> / <code>much</code> / <code>heavy</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Handout Card 4: Common Mistakes -->
+      <div class="print-card bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h3 class="text-sm sm:text-base font-bold border-b border-[var(--border)] pb-2">四、考前 30 秒掃雷紅黑榜</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--error)] font-mono">❌ How is the weather like?</div>
+            <div class="text-[var(--success)] font-mono font-bold">✅ How is the weather? / What is ... like?</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--error)] font-mono">❌ It is rain now.</div>
+            <div class="text-[var(--success)] font-mono font-bold">✅ It is raining now. / It is rainy today.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--error)] font-mono">❌ It has a lot of snow in Japan.</div>
+            <div class="text-[var(--success)] font-mono font-bold">✅ They have / There is a lot of snow in Japan.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+            <div class="text-[var(--error)] font-mono">❌ There are lots of rains here.</div>
+            <div class="text-[var(--success)] font-mono font-bold">✅ There is lots of rain here. (不可數!)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 隨堂闖關小測驗
+         ========================================================= -->
+    <section id="panel-quiz" class="tab-panel hidden space-y-4 anim-pop">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold">🎮 隨堂闖關小測驗（共 8 題）</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">做完這 8 題，國中天氣文法段考就穩了！</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span id="quiz-progress" class="px-2.5 py-1 rounded-md bg-[var(--background)] border border-[var(--border)]">第 1 / 8 題</span>
+            <span id="quiz-score" class="px-2.5 py-1 rounded-md bg-[var(--primary)]/15 text-[var(--primary)]">得分：0</span>
+          </div>
+        </div>
+
+        <!-- Quiz Body -->
+        <div id="quiz-container" class="space-y-4">
+          <div id="quiz-q-text" class="text-base sm:text-lg font-bold leading-relaxed"></div>
+          <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="quiz-feedback" class="hidden rounded-lg p-3.5 text-xs sm:text-sm space-y-1 border"></div>
+          <div class="flex justify-end">
+            <button id="quiz-next-btn" class="hidden px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">
+              下一題 ➔
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Result Screen -->
+        <div id="quiz-result" class="hidden text-center py-6 space-y-4">
+          <div id="result-emoji" class="text-5xl">🏆</div>
+          <h3 id="result-title" class="text-xl font-bold"></h3>
+          <p id="result-subtitle" class="text-sm text-[var(--muted-foreground)]"></p>
+          <button id="quiz-restart-btn" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer transition">
+            🔄 再挑戰一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. TAB SWITCHING
+    // =========================================================
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]';
+        });
+        tabPanels.forEach(p => {
+          p.classList.toggle('hidden', p.id !== 'panel-' + target);
+        });
+      });
+    });
+
+    // =========================================================
+    // 2. INTERACTIVE WEATHER LAB
+    // =========================================================
+    let currentWeather = 'rainy';
+    let currentTense = 'now';
+    let currentQMode = 'how';
+
+    const weatherData = {
+      sunny: {
+        badge: '晴朗大太陽',
+        bg: 'linear-gradient(180deg, #38bdf8 0%, #bae6fd 70%, #fef08a 100%)',
+        morph: 'sun (名詞：太陽) ＋ n ＋ y ➔ sunny (形容詞：晴朗的) ⚠️ 記得重複字尾 n！',
+        adj: { now: 'It is <span class="text-sky-500">sunny</span> today.', often: 'It is often <span class="text-sky-500">sunny</span> in summer.', past: 'It was <span class="text-sky-500">sunny</span> yesterday.' },
+        adjNote: '✅ 晴天最常用形容詞 <code>sunny</code>！也可以搭配溫度 <code>hot / warm</code>。',
+        hasVerb: false,
+        verbMsg: '🚫 <strong>sunny 不能當動詞！</strong>沒有 "It suns." 這種說法喔，請用形容詞隊 <code>It is sunny.</code>',
+        noun: { now: 'We have a lot of <span class="text-amber-500">sunshine</span> today.<br>There is a lot of <span class="text-amber-500">sunshine</span> today.', often: 'We have a lot of <span class="text-amber-500">sunshine</span> in summer.', past: 'We had a lot of <span class="text-amber-500">sunshine</span> yesterday.' },
+        nounNote: '💡 晴天如果要用名詞，通常會說 <code>sunshine</code>（陽光），但段考最愛考的還是 <code>It is sunny.</code>！'
+      },
+      cloudy: {
+        badge: '多雲陰天',
+        bg: 'linear-gradient(180deg, #64748b 0%, #94a3b8 65%, #cbd5e1 100%)',
+        morph: 'cloud (名詞：雲) ＋ y ➔ cloudy (形容詞：多雲的)',
+        adj: { now: 'It is <span class="text-sky-500">cloudy</span> today.', often: 'It is often <span class="text-sky-500">cloudy</span> in Taipei.', past: 'It was <span class="text-sky-500">cloudy</span> yesterday.' },
+        adjNote: '✅ 看到 <code>is / was</code>（be動詞），後面直接放 <code>cloudy</code>！',
+        hasVerb: false,
+        verbMsg: '🚫 <strong>cloudy 不能當動詞！</strong>（國中只有 rain 和 snow 可以當動詞用喔！）',
+        noun: { now: 'There are many <span class="text-amber-500">clouds</span> in the sky today.', often: 'There are often many <span class="text-amber-500">clouds</span> here.', past: 'There were many <span class="text-amber-500">clouds</span> yesterday.' },
+        nounNote: '💡 注意：一朵朵的 <code>cloud</code> 是<strong>可數名詞</strong>，所以複數要加 s 並配 <code>There are</code>！'
+      },
+      windy: {
+        badge: '呼呼刮大風',
+        bg: 'linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 60%, #e0f2fe 100%)',
+        morph: 'wind (名詞：風) ＋ y ➔ windy (形容詞：風大的)',
+        adj: { now: 'It is <span class="text-sky-500">windy</span> today.', often: 'It is very <span class="text-sky-500">windy</span> in Hsinchu.', past: 'It was <span class="text-sky-500">windy</span> yesterday.' },
+        adjNote: '✅ 說新竹風很大：<code>It is windy in Hsinchu.</code>（形容詞隊萬用！）',
+        hasVerb: false,
+        verbMsg: '🚫 <strong>windy 不能當動詞！</strong>（想說「風在吹」會用 <code>The wind is blowing.</code>，不會用 It winds.）',
+        noun: { now: 'We have a lot of <span class="text-amber-500">wind</span> today.<br>There is strong <span class="text-amber-500">wind</span> today.', often: 'Hsinchu has a lot of <span class="text-amber-500">wind</span> in winter.', past: 'There was strong <span class="text-amber-500">wind</span> yesterday.' },
+        nounNote: '🔒 <code>wind</code> 當「風」是不可數名詞，配 <code>There is</code> 或 <code>We have</code>！'
+      },
+      rainy: {
+        badge: '嘩啦啦下雨',
+        bg: 'linear-gradient(180deg, #334155 0%, #475569 65%, #64748b 100%)',
+        morph: 'rain (名詞/動詞：雨/下雨) ＋ y ➔ rainy (形容詞：多雨的)',
+        adj: { now: 'It is <span class="text-sky-500">rainy</span> today.', often: 'It is often <span class="text-sky-500">rainy</span> in Keelung.', past: 'It was <span class="text-sky-500">rainy</span> yesterday.' },
+        adjNote: '✅ 形容詞隊：<code>It is / was + rainy</code>，表示「多雨的狀態」。',
+        hasVerb: true,
+        verb: { now: 'It <span class="text-emerald-500">is raining</span> (heavily) now.', often: 'It <span class="text-emerald-500">rains a lot</span> here in winter.', past: 'It <span class="text-emerald-500">rained a lot</span> yesterday.' },
+        verbNote: {
+          now: '✅ 「正在下雨」用進行式 <code>is raining</code>，絕對不能寫 <span class="line-through text-[var(--error)]">It is rain.</span>！',
+          often: '✅ 「常下雨」用現在簡單式，主詞 <code>It</code> 是三單，動詞要加 s ➔ <code>rains</code>，修飾動詞用 <code>a lot</code>！',
+          past: '✅ 昨天有下雨：過去式加 ed ➔ <code>rained</code>！'
+        },
+        noun: {
+          now: 'We <span class="text-amber-500">have a lot of rain</span> today.<br>There <span class="text-amber-500">is a lot of rain</span> today.',
+          often: 'We <span class="text-amber-500">have a lot of rain</span> here in winter.<br>There <span class="text-amber-500">is a lot of rain</span> here in winter.',
+          past: 'We <span class="text-amber-500">had a lot of rain</span> yesterday.<br>There <span class="text-amber-500">was a lot of rain</span> yesterday.'
+        },
+        nounNote: '🔒 <code>rain</code> 是<strong>不可數名詞</strong>，永遠不加 s，配 <code>a lot of / much</code> 和 <code>There is / was</code>！主詞不能寫 <span class="line-through text-[var(--error)]">It has</span>！'
+      },
+      snowy: {
+        badge: '白茫茫下雪',
+        bg: 'linear-gradient(180deg, #1e3a8a 0%, #3b82f6 65%, #dbeafe 100%)',
+        morph: 'snow (名詞/動詞：雪/下雪) ＋ y ➔ snowy (形容詞：下雪的)',
+        adj: { now: 'It is <span class="text-sky-500">snowy</span> today.', often: 'It is often <span class="text-sky-500">snowy</span> in Japan in winter.', past: 'It was <span class="text-sky-500">snowy</span> yesterday.' },
+        adjNote: '✅ 形容詞隊：<code>It is / was + snowy</code>，表示「下雪的、積雪的」。',
+        hasVerb: true,
+        verb: { now: 'It <span class="text-emerald-500">is snowing</span> (heavily) now.', often: 'It <span class="text-emerald-500">snows a lot</span> in Japan in winter.', past: 'It <span class="text-emerald-500">snowed a lot</span> yesterday.' },
+        verbNote: {
+          now: '✅ 「正在下雪」用進行式 <code>is snowing</code>，不要寫成 <span class="line-through text-[var(--error)]">It is snow.</span>！',
+          often: '✅ 「常下雪」用現在簡單式，主詞 <code>It</code> 是三單，動詞加 s ➔ <code>snows a lot</code>！',
+          past: '✅ 昨天下雪了：過去式加 ed ➔ <code>snowed</code>！'
+        },
+        noun: {
+          now: 'We <span class="text-amber-500">have a lot of snow</span> today.<br>There <span class="text-amber-500">is a lot of snow</span> today.',
+          often: 'They <span class="text-amber-500">have a lot of snow</span> in Japan.<br>There <span class="text-amber-500">is a lot of snow</span> in Japan.',
+          past: 'They <span class="text-amber-500">had a lot of snow</span> yesterday.<br>There <span class="text-amber-500">was a lot of snow</span> yesterday.'
+        },
+        nounNote: '🔒 <code>snow</code> 也是<strong>不可數名詞</strong>，永遠不加 s，配 <code>a lot of / much</code> 和 <code>There is / was</code>！'
+      }
+    };
+
+    function renderWeatherSVG(type) {
+      const svg = document.getElementById('weather-svg');
+      const stage = document.getElementById('weather-stage');
+      stage.style.background = weatherData[type].bg;
+
+      if (type === 'sunny') {
+        svg.innerHTML = `
+          <g transform="translate(180,95)">
+            <circle r="54" fill="#fef08a" class="anim-pulse-glow"/>
+            <g class="anim-spin-slow">
+              ${Array.from({length: 12}, (_, i) => `<line x1="0" y1="-44" x2="0" y2="-58" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" transform="rotate(${i*30})"/>`).join('')}
+            </g>
+            <circle r="34" fill="#fbbf24" stroke="#f59e0b" stroke-width="3"/>
+            <circle cx="-11" cy="-5" r="3.5" fill="#78350f"/>
+            <circle cx="11" cy="-5" r="3.5" fill="#78350f"/>
+            <path d="M-10 8 Q0 18 10 8" stroke="#78350f" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M0 175 Q90 155 180 170 T360 165 L360 200 L0 200 Z" fill="#4ade80"/>
+        `;
+      } else if (type === 'cloudy') {
+        svg.innerHTML = `
+          <g class="anim-float-x">
+            <g transform="translate(95,62)">
+              <circle cx="0" cy="18" r="24" fill="#e2e8f0"/>
+              <circle cx="26" cy="10" r="30" fill="#f1f5f9"/>
+              <circle cx="58" cy="18" r="24" fill="#e2e8f0"/>
+              <rect x="0" y="18" width="58" height="24" fill="#e2e8f0"/>
+            </g>
+            <g transform="translate(175,92)">
+              <circle cx="0" cy="16" r="22" fill="#cbd5e1"/>
+              <circle cx="24" cy="8" r="28" fill="#e2e8f0"/>
+              <circle cx="54" cy="16" r="22" fill="#cbd5e1"/>
+              <rect x="0" y="16" width="54" height="22" fill="#cbd5e1"/>
+            </g>
+          </g>
+          <path d="M0 175 Q90 162 180 172 T360 168 L360 200 L0 200 Z" fill="#64748b"/>
+        `;
+      } else if (type === 'windy') {
+        svg.innerHTML = `
+          <g class="anim-float-y">
+            <g transform="translate(60,40)">
+              <circle cx="0" cy="16" r="20" fill="#f8fafc"/>
+              <circle cx="24" cy="10" r="24" fill="#ffffff"/>
+              <circle cx="48" cy="16" r="20" fill="#f8fafc"/>
+              <rect x="0" y="16" width="48" height="20" fill="#f8fafc"/>
+            </g>
+          </g>
+          <path d="M30 100 Q120 85 200 100 T320 90 C338 86 338 68 318 70" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" class="anim-wind"/>
+          <path d="M15 130 Q110 118 190 130 T305 128 C325 130 322 148 302 145" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round" class="anim-wind" style="animation-delay:0.45s"/>
+          <path d="M60 155 Q150 145 250 155" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" class="anim-wind" style="animation-delay:0.9s"/>
+          <path d="M0 178 Q120 168 240 176 T360 172 L360 200 L0 200 Z" fill="#22c55e"/>
+        `;
+      } else if (type === 'rainy') {
+        const drops = [85, 115, 145, 175, 205, 235, 265].map((x, idx) =>
+          `<line x1="${x}" y1="88" x2="${x-6}" y2="106" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" class="anim-rain" style="animation-delay:${(idx*0.16).toFixed(2)}s"/>`
+        ).join('');
+        svg.innerHTML = `
+          ${drops}
+          <g class="anim-float-y" transform="translate(105,28)">
+            <circle cx="20" cy="36" r="26" fill="#94a3b8"/>
+            <circle cx="56" cy="24" r="34" fill="#cbd5e1"/>
+            <circle cx="96" cy="28" r="30" fill="#94a3b8"/>
+            <circle cx="128" cy="38" r="24" fill="#94a3b8"/>
+            <rect x="20" y="36" width="108" height="26" fill="#94a3b8"/>
+          </g>
+          <path d="M0 180 Q90 172 180 178 T360 175 L360 200 L0 200 Z" fill="#1e293b"/>
+        `;
+      } else if (type === 'snowy') {
+        const flakes = [65, 105, 145, 185, 225, 265, 300].map((x, idx) =>
+          `<text x="${x}" y="82" font-size="18" fill="#ffffff" class="anim-snow" style="animation-delay:${(idx*0.42).toFixed(2)}s">❄</text>`
+        ).join('');
+        svg.innerHTML = `
+          ${flakes}
+          <g class="anim-float-y" transform="translate(105,22)">
+            <circle cx="20" cy="34" r="25" fill="#e2e8f0"/>
+            <circle cx="56" cy="22" r="32" fill="#f8fafc"/>
+            <circle cx="96" cy="26" r="28" fill="#e2e8f0"/>
+            <circle cx="126" cy="36" r="22" fill="#e2e8f0"/>
+            <rect x="20" y="34" width="106" height="24" fill="#e2e8f0"/>
+          </g>
+          <path d="M0 175 Q90 162 180 172 T360 165 L360 200 L0 200 Z" fill="#f8fafc"/>
+        `;
+      }
+    }
+
+    function updateQuestionBanner() {
+      const sentenceEl = document.getElementById('question-sentence');
+      const tipEl = document.getElementById('question-tip');
+      const beWord = currentTense === 'past' ? 'was' : 'is';
+      const timeWord = currentTense === 'past' ? 'yesterday' : (currentTense === 'often' ? 'in winter' : 'today');
+
+      if (currentQMode === 'how') {
+        sentenceEl.innerHTML = `<span class="text-[var(--primary)] underline decoration-2 underline-offset-4">How</span> ${beWord} the weather in Taipei <span class="text-[var(--muted-foreground)]">${timeWord}</span>?`;
+        tipEl.innerHTML = `💡 口訣：<strong class="text-[var(--foreground)]">How 不帶 like</strong>（千萬別寫 How is the weather like!）`;
+      } else {
+        sentenceEl.innerHTML = `<span class="text-[var(--primary)] underline decoration-2 underline-offset-4">What</span> ${beWord} the weather <span class="text-[var(--primary)] underline decoration-2 underline-offset-4">like</span> in Taipei <span class="text-[var(--muted-foreground)]">${timeWord}</span>?`;
+        tipEl.innerHTML = `💡 口訣：<strong class="text-[var(--foreground)]">What 必帶 like</strong>（這裡的 like 是介系詞「像」，不是「喜歡」！）`;
+      }
+    }
+
+    function updateLab() {
+      const data = weatherData[currentWeather];
+      document.getElementById('stage-badge').textContent = data.badge;
+      document.getElementById('morph-text').textContent = data.morph;
+      renderWeatherSVG(currentWeather);
+      updateQuestionBanner();
+
+      // Adj card
+      document.getElementById('sent-adj').innerHTML = data.adj[currentTense];
+      document.getElementById('note-adj').innerHTML = data.adjNote;
+
+      // Verb card
+      const cardVerb = document.getElementById('card-verb');
+      if (data.hasVerb) {
+        cardVerb.classList.remove('opacity-70');
+        document.getElementById('sent-verb').innerHTML = data.verb[currentTense];
+        document.getElementById('note-verb').innerHTML = data.verbNote[currentTense];
+      } else {
+        cardVerb.classList.add('opacity-70');
+        document.getElementById('sent-verb').innerHTML = `<span class="text-sm text-[var(--muted-foreground)]">${data.verbMsg}</span>`;
+        document.getElementById('note-verb').innerHTML = `💡 記住：國中天氣單字裡，只有 <code>rain</code> 和 <code>snow</code> 可以直接當動詞用！`;
+      }
+
+      // Noun card
+      document.getElementById('sent-noun').innerHTML = data.noun[currentTense];
+      document.getElementById('note-noun').innerHTML = data.nounNote;
+    }
+
+    document.querySelectorAll('.weather-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentWeather = btn.dataset.weather;
+        document.querySelectorAll('.weather-btn').forEach(b => {
+          const active = b.dataset.weather === currentWeather;
+          b.className = active
+            ? 'weather-btn flex flex-col items-center py-2 px-1 rounded-lg border-2 border-[var(--primary)] bg-[var(--primary)]/10 text-xs font-semibold cursor-pointer transition'
+            : 'weather-btn flex flex-col items-center py-2 px-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer transition';
+        });
+        updateLab();
+      });
+    });
+
+    document.querySelectorAll('.tense-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentTense = btn.dataset.tense;
+        document.querySelectorAll('.tense-btn').forEach(b => {
+          const active = b.dataset.tense === currentTense;
+          b.className = active
+            ? 'tense-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer border-2 border-[var(--primary)] bg-[var(--primary)]/10 transition'
+            : 'tense-btn py-1.5 px-2 rounded-lg text-xs font-semibold cursor-pointer border border-[var(--border)] bg-[var(--background)] transition';
+        });
+        updateLab();
+      });
+    });
+
+    document.getElementById('q-how-btn').addEventListener('click', () => {
+      currentQMode = 'how';
+      document.getElementById('q-how-btn').className = 'px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+      document.getElementById('q-what-btn').className = 'px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition text-[var(--muted-foreground)]';
+      updateQuestionBanner();
+    });
+
+    document.getElementById('q-what-btn').addEventListener('click', () => {
+      currentQMode = 'what';
+      document.getElementById('q-what-btn').className = 'px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition bg-[var(--primary)] text-[var(--primary-foreground)]';
+      document.getElementById('q-how-btn').className = 'px-3 py-1 rounded-md text-xs font-semibold cursor-pointer transition text-[var(--muted-foreground)]';
+      updateQuestionBanner();
+    });
+
+    // Init Lab
+    updateLab();
+
+    // =========================================================
+    // 3. COMIC REVEAL TOGGLES
+    // =========================================================
+    document.querySelectorAll('.comic-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ans = document.getElementById(btn.dataset.target);
+        const hidden = ans.classList.toggle('hidden');
+        btn.textContent = hidden ? '🔍 點我看精靈吐槽與正解' : '🙈 先收起來再考考弟弟';
+      });
+    });
+
+    let allComicsOpen = false;
+    document.getElementById('reveal-all-comics').addEventListener('click', (e) => {
+      allComicsOpen = !allComicsOpen;
+      document.querySelectorAll('.comic-answer').forEach(a => a.classList.toggle('hidden', !allComicsOpen));
+      document.querySelectorAll('.comic-toggle').forEach(b => {
+        b.textContent = allComicsOpen ? '🙈 先收起來再考考弟弟' : '🔍 點我看精靈吐槽與正解';
+      });
+      e.target.textContent = allComicsOpen ? '全部收起來' : '一次展開全部解答';
+    });
+
+    // =========================================================
+    // 4. INTERACTIVE QUIZ (8 Classic Taiwan Junior High Questions)
+    // =========================================================
+    const quizQuestions = [
+      {
+        q: '1. ______ is the weather like in Kaohsiung today?',
+        options: ['How', 'What', 'Where', 'Which'],
+        answer: 1,
+        explain: '句尾有看到「like」！口訣：What 必帶 like，How 不帶 like，所以選 What！'
+      },
+      {
+        q: '2. Take an umbrella with you. It is ______ outside now.',
+        options: ['rain', 'rains', 'raining', 'rained'],
+        answer: 2,
+        explain: '句中有 is 跟 now（現在進行式），代表「外面正在下雨」，所以用 is raining！（不能選 is rain 喔！）'
+      },
+      {
+        q: '3. ______ a lot of snow in Hokkaido (北海道) in winter.',
+        options: ['It has', 'There are', 'There is', 'They are'],
+        answer: 2,
+        explain: 'snow 是不可數名詞！不可數名詞配 There is（不能用 There are），而且主詞絕對不能用 It has！'
+      },
+      {
+        q: '4. It ______ a lot in Keelung in winter.',
+        options: ['rain', 'rains', 'is rain', 'rainy'],
+        answer: 1,
+        explain: 'in winter 表達常態習慣，主詞 It 是第三人稱單數，前面沒有 be 動詞，所以直接用動詞三單 rains！'
+      },
+      {
+        q: '5. We have ______ rain in Taipei in summer.',
+        options: ['a lot', 'a lot of', 'many', 'heavily'],
+        answer: 1,
+        explain: '空格後面有名詞 rain（不可數），所以要找伸手牽名詞的 a lot of！many 只能接可數複數喔。'
+      },
+      {
+        q: '6. ______ was the weather in Tainan yesterday?',
+        options: ['What', 'How', 'When', 'Why'],
+        answer: 1,
+        explain: '句尾「沒有 like」，所以一定要用 How！'
+      },
+      {
+        q: '7. It was ______ yesterday, so we went to the beach.',
+        options: ['sun', 'suny', 'sunny', 'sunning'],
+        answer: 2,
+        explain: 'was（be 動詞）後面放形容詞！sun 變形容詞要重複字尾 n 再加 y ➔ sunny！'
+      },
+      {
+        q: '8. It rained ______ last night, so the ground is still wet.',
+        options: ['heavy', 'a lot of', 'heavily', 'much'],
+        answer: 2,
+        explain: '這裡的 rained 是「動詞」，修飾動詞要用副詞 heavily（或 a lot / hard）！heavy 是形容詞喔。'
+      }
+    ];
+
+    let qIdx = 0;
+    let score = 0;
+    let answered = false;
+
+    function renderQuiz() {
+      const q = quizQuestions[qIdx];
+      answered = false;
+      document.getElementById('quiz-progress').textContent = `第 ${qIdx + 1} / ${quizQuestions.length} 題`;
+      document.getElementById('quiz-score').textContent = `得分：${score}`;
+      document.getElementById('quiz-q-text').textContent = q.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optContainer = document.getElementById('quiz-options');
+      optContainer.innerHTML = '';
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt text-left px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] text-sm font-semibold cursor-pointer transition';
+        btn.textContent = `${['(A)', '(B)', '(C)', '(D)'][i]} ${opt}`;
+        btn.addEventListener('click', () => handleAnswer(i, btn));
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(choice, clickedBtn) {
+      if (answered) return;
+      answered = true;
+      const q = quizQuestions[qIdx];
+      const correct = choice === q.answer;
+      if (correct) score++;
+
+      document.getElementById('quiz-score').textContent = `得分：${score}`;
+      const buttons = document.querySelectorAll('.quiz-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        b.classList.remove('cursor-pointer', 'hover:border-[var(--primary)]');
+        if (i === q.answer) {
+          b.className = 'quiz-opt text-left px-4 py-3 rounded-lg border-2 border-[var(--success)] bg-emerald-500/15 text-sm font-bold';
+        } else if (i === choice && !correct) {
+          b.className = 'quiz-opt text-left px-4 py-3 rounded-lg border-2 border-[var(--error)] bg-red-500/15 text-sm font-bold';
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      fb.className = correct
+        ? 'rounded-lg p-3.5 text-xs sm:text-sm space-y-1 border border-[var(--success)] bg-emerald-500/10'
+        : 'rounded-lg p-3.5 text-xs sm:text-sm space-y-1 border border-[var(--error)] bg-red-500/10';
+      fb.innerHTML = `
+        <div class="font-bold">${correct ? '🎉 答對了！超強！' : '💡 差一點點！看解析就懂了：'}</div>
+        <div class="text-[var(--foreground)]">${q.explain}</div>
+      `;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = qIdx === quizQuestions.length - 1 ? '查看成績 🏆' : '下一題 ➔';
+    }
+
+    document.getElementById('quiz-next-btn').addEventListener('click', () => {
+      if (qIdx < quizQuestions.length - 1) {
+        qIdx++;
+        renderQuiz();
+      } else {
+        document.getElementById('quiz-container').classList.add('hidden');
+        const res = document.getElementById('quiz-result');
+        res.classList.remove('hidden');
+        document.getElementById('result-emoji').textContent = score >= 7 ? '🏆' : (score >= 5 ? '🌟' : '💪');
+        document.getElementById('result-title').textContent = `闖關完成！你答對了 ${score} / ${quizQuestions.length} 題`;
+        document.getElementById('result-subtitle').textContent =
+          score === 8 ? '滿分！你已經完全征服國中天氣文法了！' :
+          score >= 6 ? '很棒喔！把剛剛錯的那幾題再看一次講義就無敵了！' :
+          '沒關係！回「動畫教室」跟「四格漫畫」再玩一次，馬上就能拿滿分！';
+      }
+    });
+
+    document.getElementById('quiz-restart-btn').addEventListener('click', () => {
+      qIdx = 0;
+      score = 0;
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-container').classList.remove('hidden');
+      renderQuiz();
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
